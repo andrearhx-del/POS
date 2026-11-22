@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galaxy Cafe</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Font Awesome CDN for Icons (No downloads needed) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Google Fonts for clean typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="pos-container">
+    
+    <!-- LEFT SIDEBAR NAVIGATION -->
+    <aside class="left-sidebar">
+      <div class="logo-box">
+        <!-- REPLACE WITH YOUR LOGO -->
+        <img src="images/logo.png" alt="Cafe Logo">
+      </div>
+
+      <nav class="nav-icons">
+        <a href="#" class="nav-item active" title="Home">
+          <i class="fa-solid fa-house"></i>
+        </a>
+        <a href="#" class="nav-item" title="Items">
+          <img src="images/menu-food.png" alt="Items" class="foodie">
+        </a>
+        <a href="#" class="nav-item" title="Analytics">
+          <i class="fa-solid fa-arrow-trend-up"></i>
+        </a>
+      </nav>
+
+      <div class="bottom-nav-icons">
+        <a href="#" class="nav-item" title="Orders History">
+          <i class="fa-regular fa-file-lines"></i>
+        </a>
+        <a href="#" class="nav-item" title="Settings">
+          <i class="fa-solid fa-gear"></i>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="main-content">
+      
+      <!-- Top Header -->
+      <header class="top-header">
+        <h1>Welcome, User</h1>
+        <div class="search-controls">
+          <div class="search-bar">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Search Menu">
+          </div>
+          <button class="filter-btn" title="Filter">
+            <i class="fa-solid fa-filter"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Category Filter Tabs -->
+      <div class="categories">
+        <button class="cat-btn active">
+          <i class="fa-solid fa-bars"></i> All Items
+        </button>
+        <button class="cat-btn">
+          <i class="fa-solid fa-cookie-bite"></i> Biscuits
+        </button>
+        <button class="cat-btn">
+          <i class="fa-solid fa-mug-hot"></i> Drinks
+        </button>
+        <button class="cat-btn">
+          <i class="fa-solid fa-utensils"></i> Meal
+        </button>
+        <button class="cat-btn">
+          <i class="fa-solid fa-candy-cane"></i> Sweets
+        </button>
+        <button class="cat-btn">
+          <img src="images/sides-icon.png" alt="Sides" class="cat-icon"> Sides
+        </button>
+        <button class="cat-btn">
+          <i class="fa-solid fa-burger"></i> Sandwiches
+        </button>
+      </div>
+
+      <!-- Product Grid (12 Cards) -->
+      <section class="menu-grid">
+        
+        <!-- Card 1 -->
+        <div class="menu-card">
+          <div class="card-top">
+            <img src="images/sandwich.jpg" alt="Bacon Lettuce Turkey Sandwich">
+            <div class="card-info">
+              <h3>Bacon Lettuce Turkey Sandwich</h3>
+              <p>Sammy food tasty crisp with a tangy flavour. Pickles, Mustard, Mayo</p>
+              <span class="status">Available</span>
+            </div>
+          </div>
+          <div class="card-bottom">
+            <span class="price">$10.00</span>
+            <div class="qty-control">
+              <button class="qty-btn">-</button>
+              <span>1</span>
+              <button class="qty-btn">+</button>
+            </div>
+            <button class="add-btn">Add</button>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="menu-card">
+          <div class="card-top">
+            <img src="images/sandwich.jpg" alt="Bacon Lettuce Turkey Sandwich">
+            <div class="card-info">
+              <h3>Bacon Lettuce Turkey Sandwich</h3>
+              <p>Sammy food tasty crisp with a tangy flavour. Pickles, Mustard, Mayo</p>
+              <span class="status">Available</span>
+            </div>
+          </div>
+          <div class="card-bottom">
+            <span class="price">$10.00</span>
+            <div class="qty-control">
+              <button class="qty-btn">-</button>
+              <span>1</span>
+              <button class="qty-btn">+</button>
+            </div>
+            <button class="add-btn">Add</button>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="menu-card">
+          <div class="card-top">
+            <img src="images/sandwich.jpg" alt="Bacon Lettuce Turkey Sandwich">
+            <div class="card-info">
+              <h3>Bacon Lettuce Turkey Sandwich</h3>
+              <p>Sammy food tasty crisp with a tangy flavour. Pickles, Mustard, Mayo</p>
+              <span class="status">Available</span>
+            </div>
+          </div>
+          <div class="card-bottom">
+            <span class="price">$10.00</span>
+            <div class="qty-control">
+              <button class="qty-btn">-</button>
+              <span>1</span>
+              <button class="qty-btn">+</button>
+            </div>
+            <button class="add-btn">Add</button>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="menu-card">
+          <div class="card-top">
+            <img src="images/sandwich.jpg" alt="Bacon Lettuce Turkey Sandwich">
+            <div class="card-info">
+              <h3>Bacon Lettuce Turkey Sandwich</h3>
+              <p>Sammy food tasty crisp with a tangy flavour. Pickles, Mustard, Mayo</p>
+              <span class="status">Available</span>
+            </div>
+          </div>
+          <div class="card-bottom">
+            <span class="price">$10.00</span>
+            <div class="qty-control">
+              <button class="qty-btn">-</button>
+              <span>1</span>
+              <button class="qty-btn">+</button>
+            </div>
+            <button class="add-btn">Add</button>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="menu-card">
+          <div class="card-top">
+            <img src="images/sandwich.jpg" alt="Bacon Lettuce Turkey Sandwich">
+            <div class="card-info">
+              <h3>Bacon Lettuce Turkey Sandwich</h3>
+              <p>Sammy food tasty crisp with a tangy flavour. Pickles, Mustard, Mayo</p>
+              <span class="status">Available</span>
+            </div>
+          </div>
+          <div class="card-bottom">
+            <span class="price">$10.00</span>
+            <div class="qty-control">
+              <button class="qty-btn">-</button>
+              <span>1</span>
+              <button class="qty-btn">+</button>
+            </div>
+            <button class="add-btn">Add</button>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="menu-card">
+          <div class="card-top">
+            <img src="images/sandwich.jpg" alt="Bacon Lettuce Turkey Sandwich">
+            <div class="card-info">
+              <h3>Bacon Lettuce Turkey Sandwich</h3>
+              <p>Sammy food tasty crisp with a tangy flavour. Pickles, Mustard, Mayo</p>
+              <span class="status">Available</span>
+            </div>
+          </div>
+          <div class="card-bottom">
+            <span class="price">$10.00</span>
+            <div class="qty-control">
+              <button class="qty-btn">-</button>
+              <span>1</span>
+              <button class="qty-btn">+</button>
+            </div>
+            <button class="add-btn">Add</button>
+          </div>
+        </div>
+
+        <!-- Card 7 -->
+        <div class="menu-card">
+          <div class="card-top">
+            <img src="images/sandwich.jpg" alt="Bacon Lettuce Turkey Sandwich">
+            <div class="card-info">
+              <h3>Bacon Lettuce Turkey Sandwich</h3>
+              <p>Sammy food tasty crisp with a tangy flavour. Pickles, Mustard, Mayo</p>
+              <span class="status">Available</span>
+            </div>
+          </div>
+          <div class="card-bottom">
+            <span class="price">$10.00</span>
+            <div class="qty-control">
+              <button class="qty-btn">-</button>
+              <span>1</span>
+              <button class="qty-btn">+</button>
+            </div>
+            <button class="add-btn">Add</button>
+          </div>
+        </div>
+
+        <!-- Card 8 -->
+        <div class="menu-card">
+          <div class="card-top">
+            <img src="images/sandwich.jpg" alt="Bacon Lettuce Turkey Sandwich">
+            <div class="card-info">
+              <h3>Bacon Lettuce Turkey Sandwich</h3>
+              <p>Sammy food tasty crisp with a tangy flavour. Pickles, Mustard, Mayo</p>
+              <span class="status">Available</span>
+            </div>
+          </div>
+          <div class="card-bottom">
+            <span class="price">$10.00</span>
+            <div class="qty-control">
+              <button class="qty-btn">-</button>
+              <span>1</span>
+              <button class="qty-btn">+</button>
+            </div>
+            <button class="add-btn">Add</button>
+          </div>
+        </div>
+
+        <!-- Card 9 -->
+        <div class="menu-card">
+          <div class="card-top">
+            <img src="images/sandwich.jpg" alt="Bacon Lettuce Turkey Sandwich">
+            <div class="card-info">
+              <h3>Bacon Lettuce Turkey Sandwich</h3>
+              <p>Sammy food tasty crisp with a tangy flavour. Pickles, Mustard, Mayo</p>
+              <span class="status">Available</span>
+            </div>
+          </div>
+          <div class="card-bottom">
+            <span class="price">$10.00</span>
+            <div class="qty-control">
+              <button class="qty-btn">-</button>
+              <span>1</span>
+              <button class="qty-btn">+</button>
+            </div>
+            <button class="add-btn">Add</button>
+          </div>
+        </div>
+
+        <!-- Card 10 -->
+        <div class="menu-card">
+          <div class="card-top">
+            <img src="images/sandwich.jpg" alt="Bacon Lettuce Turkey Sandwich">
+            <div class="card-info">
+              <h3>Bacon Lettuce Turkey Sandwich</h3>
+              <p>Sammy food tasty crisp with a tangy flavour. Pickles, Mustard, Mayo</p>
+              <span class="status">Available</span>
+            </div>
+          </div>
+          <div class="card-bottom">
+            <span class="price">$10.00</span>
+            <div class="qty-control">
+              <button class="qty-btn">-</button>
+              <span>1</span>
+              <button class="qty-btn">+</button>
+            </div>
+            <button class="add-btn">Add</button>
+          </div>
+        </div>
+
+        <!-- Card 11 -->
+        <div class="menu-card">
+          <div class="card-top">
+            <img src="images/sandwich.jpg" alt="Bacon Lettuce Turkey Sandwich">
+            <div class="card-info">
+              <h3>Bacon Lettuce Turkey Sandwich</h3>
+              <p>Sammy food tasty crisp with a tangy flavour. Pickles, Mustard, Mayo</p>
+              <span class="status">Available</span>
+            </div>
+          </div>
+          <div class="card-bottom">
+            <span class="price">$10.00</span>
+            <div class="qty-control">
+              <button class="qty-btn">-</button>
+              <span>1</span>
+              <button class="qty-btn">+</button>
+            </div>
+            <button class="add-btn">Add</button>
+          </div>
+        </div>
+
+        <!-- Card 12 -->
+        <div class="menu-card">
+          <div class="card-top">
+            <img src="images/sandwich.jpg" alt="Bacon Lettuce Turkey Sandwich">
+            <div class="card-info">
+              <h3>Bacon Lettuce Turkey Sandwich</h3>
+              <p>Sammy food tasty crisp with a tangy flavour. Pickles, Mustard, Mayo</p>
+              <span class="status">Available</span>
+            </div>
+          </div>
+          <div class="card-bottom">
+            <span class="price">$10.00</span>
+            <div class="qty-control">
+              <button class="qty-btn">-</button>
+              <span>1</span>
+              <button class="qty-btn">+</button>
+            </div>
+            <button class="add-btn">Add</button>
+          </div>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- RIGHT SIDEBAR (ORDER DETAILS) -->
+    <aside class="right-sidebar">
+      <div class="date-display">Monday, 16 November 2026</div>
+      
+      <h2>Order Details</h2>
+
+      <div class="order-items">
+        
+        <!-- Order Item 1 -->
+        <div class="order-item">
+          <img src="images/cookie.jpg" alt="Cookies">
+          <div class="order-item-details">
+            <h4>Cookies</h4>
+            <div class="order-item-controls">
+              <button class="delete-btn" title="Remove Item">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+              <span class="item-price">$ 2.00</span>
+              <div class="order-qty">
+                <button class="sq-btn">-</button>
+                <span>01</span>
+                <button class="sq-btn">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Order Item 2 -->
+        <div class="order-item">
+          <img src="images/cookie.jpg" alt="Cookies">
+          <div class="order-item-details">
+            <h4>Cookies</h4>
+            <div class="order-item-controls">
+              <button class="delete-btn" title="Remove Item">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+              <span class="item-price">$ 2.00</span>
+              <div class="order-qty">
+                <button class="sq-btn">-</button>
+                <span>01</span>
+                <button class="sq-btn">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Order Item 3 -->
+        <div class="order-item">
+          <img src="images/cookie.jpg" alt="Cookies">
+          <div class="order-item-details">
+            <h4>Cookies</h4>
+            <div class="order-item-controls">
+              <button class="delete-btn" title="Remove Item">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+              <span class="item-price">$ 2.00</span>
+              <div class="order-qty">
+                <button class="sq-btn">-</button>
+                <span>01</span>
+                <button class="sq-btn">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Checkout Section -->
+      <div class="checkout-section">
+        <div class="total-row">
+          <span>Total:</span>
+          <span class="total-amount">$6.00</span>
+        </div>
+        <button class="pay-btn">Continue To Payment</button>
+      </div>
+
+    </aside>
+
+  </div>
+
+</body>
+</html>
