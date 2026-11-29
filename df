@@ -1,0 +1,10 @@
+https://github.com/andrearhx-del/POS.git
+
+git branch -M main
+git remote add origin https://github.com/andrearhx-del/POS.git
+git push -u origin main
+
+git config --global user.name "Andre Arhin"
+git config --global user.email "Andrearhx@gmail.com"
+
+git remote set-url origin https://github.com/andrearhx-del/POS.git
