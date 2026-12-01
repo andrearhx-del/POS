@@ -8,3 +8,7 @@ git config --global user.name "Andre Arhin"
 git config --global user.email "Andrearhx@gmail.com"
 
 git remote set-url origin https://github.com/andrearhx-del/POS.git
+
+git add .
+git commit -m "changed css and html name for snack"
+git push

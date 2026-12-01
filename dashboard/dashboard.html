@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galaxy Cafe — POS Admin Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <!-- Font Awesome CDN for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="dashboard-container">
+    
+    <!-- LEFT SIDEBAR (Original 5 Icons Maintained) -->
+    <aside class="left-sidebar">
+      <div class="logo-box">
+        <img src="..\images\logo.png" alt="Galaxy Cafe Logo">
+      </div>
+
+      <nav class="nav-icons">
+        <a href="../dashboard/dashboard.html" class="nav-item active" title="Dashboard Home">
+          <i class="fa-solid fa-house"></i>
+           <span>Home</span>
+        </a>
+        <a href="../menu/menu.html" class="nav-item" title="POS Menu">
+          <i class="fa-solid fa-cake-candles"></i>
+            <span>Snacks</span>
+        </a>
+        <a href="dashboard.html" class="nav-item" title="Analytics">
+          <i class="fa-solid fa-arrow-trend-up"></i>
+          <span>Charts</span>
+        </a>
+
+        <a href="dashboard.html" class="nav-item"><i class="fa-solid fa-wallet"></i>
+          <span>Finances &amp; expenses</span></a>
+      </nav>
+
+      <div class="bottom-nav-icons">
+        <a href="dashboard.html" class="nav-item" title="Orders History">
+          <i class="fa-regular fa-file-lines"></i>
+          <span>Reports</span>
+        </a>
+        <a href="dashboard.html" class="nav-item" title="Settings">
+          <i class="fa-solid fa-gear"></i>
+          <span>Settings</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN DASHBOARD AREA -->
+    <main class="main-dashboard">
+      
+      <!-- Top Header -->
+      <header class="dash-header">
+        <div class="header-greeting">
+          <h1>Welcome, User</h1>
+          <p>Here's what's happening at Galaxy Cafe today.</p>
+        </div>
+
+        <div class="header-actions">
+          <div class="date-picker">
+            <i class="fa-regular fa-calendar"></i>
+            <span>Today, 16 Nov 2026</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+          <button class="export-btn">
+            <i class="fa-solid fa-download"></i> Export report
+          </button>
+        </div>
+      </header>
+
+      <!-- KPI Summary Cards (4 Columns) -->
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Today's revenue</span>
+            <span class="kpi-icon orange"><i class="fa-solid fa-dollar-sign"></i></span>
+          </div>
+          <div class="kpi-value">$1,284.00</div>
+          <div class="kpi-trend">
+            <span class="trend-up"><i class="fa-solid fa-arrow-trend-up"></i> +12.5%</span>
+            <span class="trend-sub">vs. yesterday</span>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Total orders</span>
+            <span class="kpi-icon teal"><i class="fa-solid fa-receipt"></i></span>
+          </div>
+          <div class="kpi-value">148</div>
+          <div class="kpi-trend">
+            <span class="trend-up"><i class="fa-solid fa-arrow-trend-up"></i> +8.8%</span>
+            <span class="trend-sub">vs. yesterday</span>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Average order value</span>
+            <span class="kpi-icon green"><i class="fa-solid fa-cart-shopping"></i></span>
+          </div>
+          <div class="kpi-value">$8.68</div>
+          <div class="kpi-trend">
+            <span class="trend-up"><i class="fa-solid fa-arrow-trend-up"></i> +3.7%</span>
+            <span class="trend-sub">vs. yesterday</span>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Customers served</span>
+            <span class="kpi-icon amber"><i class="fa-solid fa-user-group"></i></span>
+          </div>
+          <div class="kpi-value">112</div>
+          <div class="kpi-trend">
+            <span class="trend-up"><i class="fa-solid fa-arrow-trend-up"></i> +6.7%</span>
+            <span class="trend-sub">vs. yesterday</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Charts Row -->
+      <section class="charts-grid">
+        
+        <!-- Left Card: Sales Overview Line/Area Chart -->
+        <div class="card sales-card">
+          <div class="card-header">
+            <div>
+              <h2>Sales overview</h2>
+              <p class="card-sub">Revenue over the last 7 days</p>
+            </div>
+            <select class="period-select">
+              <option>This week</option>
+              <option>Last week</option>
+              <option>This month</option>
+            </select>
+          </div>
+
+          <div class="sales-metric-row">
+            <span class="big-metric">$8,642.00</span>
+            <span class="trend-up"><i class="fa-solid fa-arrow-trend-up"></i> 10.4% vs. last week</span>
+          </div>
+
+          <!-- Clean SVG Area Chart -->
+          <div class="line-chart-wrapper">
+            <svg viewBox="0 0 540 165" class="area-chart">
+              <defs>
+                <linearGradient id="orangeArea" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f39c42" stop-opacity="0.32"/>
+                  <stop offset="100%" stop-color="#f39c42" stop-opacity="0.0"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Y-Axis Grid Lines & Labels -->
+              <text x="0" y="20" class="axis-text">$1,600</text>
+              <line x1="48" y1="16" x2="525" y2="16" class="grid-line"/>
+
+              <text x="0" y="58" class="axis-text">$1,200</text>
+              <line x1="48" y1="54" x2="525" y2="54" class="grid-line"/>
+
+              <text x="10" y="96" class="axis-text">$800</text>
+              <line x1="48" y1="92" x2="525" y2="92" class="grid-line"/>
+
+              <text x="10" y="134" class="axis-text">$400</text>
+              <line x1="48" y1="130" x2="525" y2="130" class="grid-line"/>
+
+              <!-- Gradient Fill Under Line -->
+              <path d="M 55 72 C 95 66, 115 58, 135 58 C 165 58, 185 68, 215 68 C 245 68, 265 42, 295 42 C 325 42, 345 56, 375 56 C 405 56, 425 32, 455 32 C 485 32, 505 48, 520 48 L 520 130 L 55 130 Z"
+                    fill="url(#orangeArea)"/>
+
+              <!-- Smooth Curve Stroke -->
+              <path d="M 55 72 C 95 66, 115 58, 135 58 C 165 58, 185 68, 215 68 C 245 68, 265 42, 295 42 C 325 42, 345 56, 375 56 C 405 56, 425 32, 455 32 C 485 32, 505 48, 520 48"
+                    fill="none" stroke="#e67e22" stroke-width="2.5"/>
+
+              <!-- Data Nodes -->
+              <circle cx="55" cy="72" r="3.5" class="chart-dot"/>
+              <circle cx="135" cy="58" r="3.5" class="chart-dot"/>
+              <circle cx="215" cy="68" r="3.5" class="chart-dot"/>
+              <circle cx="295" cy="42" r="3.5" class="chart-dot"/>
+              <circle cx="375" cy="56" r="3.5" class="chart-dot"/>
+              <circle cx="455" cy="32" r="3.5" class="chart-dot"/>
+              <circle cx="520" cy="48" r="4" class="chart-dot active-dot"/>
+
+              <!-- X-Axis Day Labels -->
+              <text x="55" y="154" text-anchor="middle" class="axis-text">Tue, 10</text>
+              <text x="135" y="154" text-anchor="middle" class="axis-text">Wed, 11</text>
+              <text x="215" y="154" text-anchor="middle" class="axis-text">Thu, 12</text>
+              <text x="295" y="154" text-anchor="middle" class="axis-text">Fri, 13</text>
+              <text x="375" y="154" text-anchor="middle" class="axis-text">Sat, 14</text>
+              <text x="455" y="154" text-anchor="middle" class="axis-text">Sun, 15</text>
+              <text x="520" y="154" text-anchor="middle" class="axis-text active-day">Mon, 16</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Right Card: Orders by Category Donut Chart -->
+        <div class="card category-card">
+          <div class="card-header">
+            <div>
+              <h2>Orders by category</h2>
+              <p class="card-sub">Today · 148 orders</p>
+            </div>
+          </div>
+
+          <div class="donut-section">
+            <div class="donut-ring">
+              <div class="donut-hole">
+                <span class="donut-num">148</span>
+                <span class="donut-lbl">orders</span>
+              </div>
+            </div>
+
+            <ul class="category-legend">
+              <li>
+                <span class="legend-left"><i class="dot orange"></i> Drinks</span>
+                <strong>42%</strong>
+              </li>
+              <li>
+                <span class="legend-left"><i class="dot green"></i> Meals</span>
+                <strong>27%</strong>
+              </li>
+              <li>
+                <span class="legend-left"><i class="dot teal"></i> Sandwiches</span>
+                <strong>19%</strong>
+              </li>
+              <li>
+                <span class="legend-left"><i class="dot gray"></i> Sweets</span>
+                <strong>12%</strong>
+              </li>
+            </ul>
+          </div>
+
+          <div class="card-footer-note">
+            <span>Most ordered</span>
+            <strong class="orange-text">Drinks · 42%</strong>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Recent Transactions Table -->
+      <section class="card transactions-card">
+        <div class="card-header">
+          <div>
+            <h2>Recent transactions</h2>
+            <p class="card-sub">A quick look at your latest café orders.</p>
+          </div>
+          <a href="dashboard.html" class="view-all-link">View all transactions &rarr;</a>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="tx-table">
+            <thead>
+              <tr>
+                <th>Transaction ID</th>
+                <th>Customer</th>
+                <th>Time</th>
+                <th>Items</th>
+                <th>Payment</th>
+                <th class="text-right">Amount</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="tx-id">#GC-0148</td>
+                <td>Emma Wilson</td>
+                <td class="muted">14:32</td>
+                <td>Cappuccino, BLT sandwich</td>
+                <td>Card</td>
+                <td class="text-right bold">$14.50</td>
+                <td><span class="badge completed">&bull; Completed</span></td>
+              </tr>
+              <tr>
+                <td class="tx-id">#GC-0147</td>
+                <td>Walk-in customer</td>
+                <td class="muted">14:28</td>
+                <td>Cookies &times; 3</td>
+                <td>Cash</td>
+                <td class="text-right bold">$6.00</td>
+                <td><span class="badge completed">&bull; Completed</span></td>
+              </tr>
+              <tr>
+                <td class="tx-id">#GC-0146</td>
+                <td>James Miller</td>
+                <td class="muted">14:25</td>
+                <td>Iced latte, chicken wrap</td>
+                <td>Card</td>
+                <td class="text-right bold">$13.25</td>
+                <td><span class="badge completed">&bull; Completed</span></td>
+              </tr>
+              <tr>
+                <td class="tx-id">#GC-0145</td>
+                <td>Olivia Brown</td>
+                <td class="muted">14:21</td>
+                <td>Americano, brownie</td>
+                <td>Card</td>
+                <td class="text-right bold">$7.50</td>
+                <td><span class="badge completed">&bull; Completed</span></td>
+              </tr>
+              <tr>
+                <td class="tx-id">#GC-0144</td>
+                <td>Walk-in customer</td>
+                <td class="muted">14:18</td>
+                <td>Flat white &times; 2</td>
+                <td>Cash</td>
+                <td class="text-right bold">$9.00</td>
+                <td><span class="badge completed">&bull; Completed</span></td>
+              </tr>
+              <tr>
+                <td class="tx-id">#GC-0143</td>
+                <td>Noah Davis</td>
+                <td class="muted">14:12</td>
+                <td>Tea, turkey sandwich</td>
+                <td>Card</td>
+                <td class="text-right bold">$12.50</td>
+                <td><span class="badge pending">&bull; Pending</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-footer">
+          <span>Showing 6 of 148 transactions today</span>
+          <span>All amounts in USD</span>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- RIGHT SIDEBAR (Fills the Right Space Neatly) -->
+    <aside class="right-panel">
+      
+      <!-- Top Selling Snacks -->
+      <div class="panel-section">
+        <div class="panel-header">
+          <h3>Top selling snacks</h3>
+          <span class="pill-tag">Today</span>
+        </div>
+
+        <div class="top-items-list">
+          <div class="top-item">
+            <img src="..\images\sandwich.jpg" alt="BLT Sandwich">
+            <div class="top-item-info">
+              <h4>Bacon Lettuce Turkey</h4>
+              <span>42 sold &bull; Sandwiches</span>
+            </div>
+            <strong class="top-item-rev">$420.00</strong>
+          </div>
+
+          <div class="top-item">
+            <img src="..\images\cookie.jpg" alt="Cookies">
+            <div class="top-item-info">
+              <h4>Chocolate Chip Cookies</h4>
+              <span>68 sold &bull; Biscuits</span>
+            </div>
+            <strong class="top-item-rev">$136.00</strong>
+          </div>
+
+          <div class="top-item">
+            <img src="..\images\sandwich.jpg" alt="Chicken Wrap">
+            <div class="top-item-info">
+              <h4>Crispy Chicken Wrap</h4>
+              <span>29 sold &bull; Meal</span>
+            </div>
+            <strong class="top-item-rev">$261.00</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Low Stock Alerts -->
+      <div class="panel-section">
+        <div class="panel-header">
+          <h3>Stock alerts</h3>
+          <span class="alert-count">3 low</span>
+        </div>
+
+        <div class="stock-list">
+          <div class="stock-item">
+            <div class="stock-row">
+              <span>Chocolate Cookies</span>
+              <strong class="low-text">4 left</strong>
+            </div>
+            <div class="progress-bar"><div class="progress-fill red" style="width: 18%;"></div></div>
+          </div>
+
+          <div class="stock-item">
+            <div class="stock-row">
+              <span>Turkey Slices</span>
+              <strong class="warn-text">9 left</strong>
+            </div>
+            <div class="progress-bar"><div class="progress-fill orange" style="width: 35%;"></div></div>
+          </div>
+
+          <div class="stock-item">
+            <div class="stock-row">
+              <span>Iced Latte Cups</span>
+              <strong class="warn-text">14 left</strong>
+            </div>
+            <div class="progress-bar"><div class="progress-fill orange" style="width: 45%;"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Back-Office Actions -->
+      <div class="panel-section quick-actions-box">
+        <h3>Quick actions</h3>
+        <div class="action-buttons">
+          <a href="../menu/menu.html" class="quick-btn primary">
+            <i class="fa-solid fa-plus"></i> Add New Snack
+          </a>
+          <a href="dashboard.html" class="quick-btn secondary">
+            <i class="fa-solid fa-file-invoice-dollar"></i> Record Expense
+            </a>
+          <a href="../menu/menu.html" class="quick-btn outline">
+            <i class="fa-solid fa-cash-register"></i> Open POS Register
+          </a>
+        </div>
+      </div>
+
+    </aside>
+
+  </div>
+
+</body>
+</html>
