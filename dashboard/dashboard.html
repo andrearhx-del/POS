@@ -11,7 +11,33 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
+<script>
+  // Make "View all transactions ->" open Reports
+  const viewAllLink = document.querySelector('.view-all-link');
+  if (viewAllLink) {
+    viewAllLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      showSection('reports');
+    });
+  }
 
+  // Export report CSV download
+  document.querySelectorAll('.export-btn').forEach(btn => {
+    if (btn.textContent.includes('Export report')) {
+      btn.addEventListener('click', () => {
+        const rows = [['Transaction ID', 'Customer', 'Time', 'Items', 'Payment', 'Amount', 'Status']];
+        document.querySelectorAll('.tx-table tbody tr').forEach(tr => {
+          rows.push([...tr.children].map(td => `"${td.innerText.trim()}"`));
+        });
+        const blob = new Blob([rows.map(r => r.join(',')).join('\n')], { type: 'text/csv' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'galaxy-cafe-report.csv';
+        a.click();
+      });
+    }
+  });
+</script>
   <div class="dashboard-container">
     
     <!-- LEFT SIDEBAR (Original 5 Icons Maintained) -->
@@ -26,29 +52,31 @@
            <span>Home</span>
         </a>
         <a href="../menu/menu.html" class="nav-item" title="POS Menu">
-          <i class="fa-solid fa-cake-candles"></i>
+          <i class="fa-solid fa-cookie-bite" class="sidebar-custom-icon"></i>
             <span>Snacks</span>
         </a>
-        <a href="dashboard.html" class="nav-item" title="Analytics">
+        <a href="../charts/charts.html" class="nav-item" title="Analytics">
           <i class="fa-solid fa-arrow-trend-up"></i>
           <span>Charts</span>
         </a>
 
-        <a href="dashboard.html" class="nav-item"><i class="fa-solid fa-wallet"></i>
+        <a href="../finances/finances.html" class="nav-item"><i class="fa-solid fa-wallet"></i>
           <span>Finances &amp; expenses</span></a>
       </nav>
 
       <div class="bottom-nav-icons">
-        <a href="dashboard.html" class="nav-item" title="Orders History">
+        <a href="../reports/reports.html" class="nav-item" title="Orders History">
           <i class="fa-regular fa-file-lines"></i>
           <span>Reports</span>
         </a>
-        <a href="dashboard.html" class="nav-item" title="Settings">
+        <a href="../settings/settings.html" class="nav-item" title="Settings">
           <i class="fa-solid fa-gear"></i>
           <span>Settings</span>
         </a>
       </div>
     </aside>
+
+    
 
     <!-- MAIN DASHBOARD AREA -->
     <main class="main-dashboard">
@@ -249,7 +277,7 @@
             <h2>Recent transactions</h2>
             <p class="card-sub">A quick look at your latest café orders.</p>
           </div>
-          <a href="dashboard.html" class="view-all-link">View all transactions &rarr;</a>
+          <a href="../dashboard/dashboard.html" class="view-all-link">View all transactions &rarr;</a>
         </div>
 
         <div class="table-wrapper">
@@ -413,7 +441,7 @@
           <a href="../menu/menu.html" class="quick-btn primary">
             <i class="fa-solid fa-plus"></i> Add New Snack
           </a>
-          <a href="dashboard.html" class="quick-btn secondary">
+          <a href="../dashboard/dashboard.html" class="quick-btn secondary">
             <i class="fa-solid fa-file-invoice-dollar"></i> Record Expense
             </a>
           <a href="../menu/menu.html" class="quick-btn outline">

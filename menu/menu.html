@@ -11,7 +11,60 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
+<script>
+  // Attach image preview & "+ Add item" form
+  let uploadedImgUrl = '../images/sandwich.jpg';
+  const fileInput = document.querySelector('.attach-btn input[type="file"]');
+  const newItemForm = document.querySelector('.new-item-form');
+  const menuGrid = document.querySelector('.menu-grid');
 
+  fileInput.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (file) uploadedImgUrl = URL.createObjectURL(file);
+  });
+
+  newItemForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('item-name').value.trim();
+    const category = document.getElementById('item-category').value;
+    const rawPrice = document.getElementById('item-price').value.replace(/[^0-9.]/g, '');
+    const price = parseFloat(rawPrice) || 0;
+    if (!name || !category) return;
+
+    const card = document.createElement('div');
+    card.className = 'menu-card';
+    card.dataset.category = category;
+    card.innerHTML = `
+      <div class="card-top">
+        <img src="${uploadedImgUrl}" alt="${name}">
+        <div class="card-info">
+          <h3>${name}</h3>
+          <p>Freshly added item</p>
+          <span class="status">Available</span>
+        </div>
+      </div>
+      <div class="card-bottom">
+        <span class="price">$${price.toFixed(2)}</span>
+        <div class="qty-control">
+          <button class="qty-btn">-</button><span>1</span><button class="qty-btn">+</button>
+        </div>
+        <button class="add-btn">Add</button>
+      </div>
+    `;
+    menuGrid.prepend(card);
+    newItemForm.reset();
+    uploadedImgUrl = '../images/sandwich.jpg';
+  });
+
+  // "Continue To Payment" checkout reset
+  document.querySelector('.pay-btn').addEventListener('click', () => {
+    const total = document.querySelector('.total-amount').textContent;
+    if (total === '$0.00') return;
+    alert('Payment processed for ' + total);
+    document.querySelector('.order-items').innerHTML = '';
+    document.querySelector('.total-amount').textContent = '$0.00';
+  });
+</script>
   <div class="pos-container">
     
     <!-- LEFT SIDEBAR NAVIGATION -->
@@ -26,30 +79,31 @@
           <span>Home</span>
         </a>
         <a href="../menu/menu.html" class="nav-item active">
-          <i class="fa-solid fa-cake-candles"></i>
+          <i class="fa-solid fa-cookie-bite" class="sidebar-custom-icon"></i>
           <span>Snacks</span>
         </a>
-        <a href="../dashboard/dashboard.html" class="nav-item">
+        <a href="../charts/charts.html" class="nav-item">
           <i class="fa-solid fa-arrow-trend-up"></i>
           <span>Charts</span>
         </a>
-        <a href="#" class="nav-item">
+        <a href="../finances/finances.html" class="nav-item">
           <i class="fa-solid fa-wallet"></i>
           <span>Finances &amp; expenses</span>
         </a>
       </nav>
 
       <div class="bottom-nav-icons">
-        <a href="#" class="nav-item">
+        <a href="../reports/reports.html" class="nav-item">
           <i class="fa-regular fa-file-lines"></i>
           <span>Reports</span>
         </a>
-        <a href="../dashboard/dashboard.html" class="nav-item">
+        <a href="../settings/settings.html" class="nav-item">
           <i class="fa-solid fa-gear"></i>
           <span>Settings</span>
         </a>
       </div>
     </aside>
+    
 
     <!-- MAIN CONTENT AREA -->
     <main class="main-content">
@@ -88,7 +142,7 @@
             <i class="fa-solid fa-candy-cane"></i> Sweets
           </button>
           <button class="cat-btn">
-            <i class="fa-solid fa-french-fries"></i> Sides
+            <img src="../images/sides-icon.png" alt="sides icon" class="cat-custom-icon">Sides
           </button>
           <button class="cat-btn">
             <i class="fa-solid fa-burger"></i> Sandwiches

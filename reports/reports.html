@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galaxy Cafe — Reports</title>
+  <link rel="stylesheet" href="../dashboard/dashboard.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="dashboard-container full-page">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="left-sidebar">
+      <div class="logo-box">
+        <img src="../images/logo.png" alt="Galaxy Cafe Logo">
+      </div>
+
+      <nav class="nav-icons">
+        <a href="../dashboard/dashboard.html" class="nav-item" title="Dashboard Home">
+          <i class="fa-solid fa-house"></i>
+          <span>Home</span>
+        </a>
+        <a href="../menu/menu.html" class="nav-item" title="POS Menu">
+          <i class="fa-solid fa-cookie-bite" class="sidebar-custom-icon"></i>
+          <span>Snacks</span>
+        </a>
+        <a href="../charts/charts.html" class="nav-item" title="Analytics">
+          <i class="fa-solid fa-arrow-trend-up"></i>
+          <span>Charts</span>
+        </a>
+        <a href="../finances/finances.html" class="nav-item" title="Finances &amp; expenses">
+          <i class="fa-solid fa-wallet"></i>
+          <span>Finances &amp; expenses</span>
+        </a>
+      </nav>
+
+      <div class="bottom-nav-icons">
+        <a href="reports.html" class="nav-item active" title="Reports">
+          <i class="fa-regular fa-file-lines"></i>
+          <span>Reports</span>
+        </a>
+        <a href="../settings/settings.html" class="nav-item" title="Settings">
+          <i class="fa-solid fa-gear"></i>
+          <span>Settings</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN REPORTS CONTENT -->
+    <main class="main-dashboard">
+
+      <header class="dash-header">
+        <div class="header-greeting">
+          <h1>Reports</h1>
+          <p>Download daily sales reports, tax logs, and stock summaries.</p>
+        </div>
+
+        <div class="header-actions">
+          <div class="date-picker">
+            <i class="fa-regular fa-calendar"></i>
+            <span>Monday, 16 Nov 2026</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+          <button class="export-btn">
+            <i class="fa-solid fa-print"></i> Print summary
+          </button>
+        </div>
+      </header>
+
+      <!-- Downloadable Report Cards -->
+      <section class="reports-grid">
+        <div class="card report-card">
+          <div>
+            <div class="kpi-top">
+              <span class="kpi-label">Daily Z-Report</span>
+              <span class="kpi-icon orange"><i class="fa-solid fa-receipt"></i></span>
+            </div>
+            <p class="report-desc">Complete breakdown of today's 148 orders, cash drawer totals, and card payments.</p>
+          </div>
+          <button class="quick-btn secondary">
+            <i class="fa-solid fa-download"></i> Download CSV
+          </button>
+        </div>
+
+        <div class="card report-card">
+          <div>
+            <div class="kpi-top">
+              <span class="kpi-label">Tax &amp; VAT Summary</span>
+              <span class="kpi-icon teal"><i class="fa-solid fa-percent"></i></span>
+            </div>
+            <p class="report-desc">Monthly collected sales tax organized for bookkeeping and filing.</p>
+          </div>
+          <button class="quick-btn secondary">
+            <i class="fa-solid fa-download"></i> Download CSV
+          </button>
+        </div>
+
+        <div class="card report-card">
+          <div>
+            <div class="kpi-top">
+              <span class="kpi-label">Inventory &amp; Stock Report</span>
+              <span class="kpi-icon green"><i class="fa-solid fa-boxes-stacked"></i></span>
+            </div>
+            <p class="report-desc">Current item counts, best sellers, and low-stock reorder list.</p>
+          </div>
+          <button class="quick-btn secondary">
+            <i class="fa-solid fa-download"></i> Download CSV
+          </button>
+        </div>
+      </section>
+
+      <!-- End-of-Day Register Table -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2>End-of-Day Register Summary</h2>
+            <p class="card-sub">Shift closing totals for Monday, 16 November 2026</p>
+          </div>
+          <span class="badge completed">&bull; Balanced</span>
+        </div>
+
+        <table class="tx-table">
+          <thead>
+            <tr>
+              <th>Register Item</th>
+              <th>Details</th>
+              <th class="text-right">Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="tx-id">Opening Cash Float</td>
+              <td class="muted">Starting till balance at 08:00 AM</td>
+              <td class="text-right bold">$200.00</td>
+            </tr>
+            <tr>
+              <td class="tx-id">Cash Sales</td>
+              <td class="muted">36 cash transactions</td>
+              <td class="text-right bold">$308.16</td>
+            </tr>
+            <tr>
+              <td class="tx-id">Card &amp; Contactless Sales</td>
+              <td class="muted">100 card transactions</td>
+              <td class="text-right bold">$873.12</td>
+            </tr>
+            <tr>
+              <td class="tx-id">Mobile Wallet Sales</td>
+              <td class="muted">12 wallet transactions</td>
+              <td class="text-right bold">$102.72</td>
+            </tr>
+            <tr>
+              <td class="tx-id">Sales Tax Collected (8%)</td>
+              <td class="muted">Included in gross total</td>
+              <td class="text-right bold">$95.11</td>
+            </tr>
+            <tr>
+              <td class="tx-id">Expected Cash in Drawer</td>
+              <td class="muted">Opening float + cash sales</td>
+              <td class="text-right bold orange-text">$508.16</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+    </main>
+  </div>
+
+</body>
+</html>

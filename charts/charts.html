@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galaxy Cafe — Charts</title>
+  <link rel="stylesheet" href="../dashboard/dashboard.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="dashboard-container full-page">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="left-sidebar">
+      <div class="logo-box">
+        <img src="../images/logo.png" alt="Galaxy Cafe Logo">
+      </div>
+
+      <nav class="nav-icons">
+        <a href="../dashboard/dashboard.html" class="nav-item" title="Dashboard Home">
+          <i class="fa-solid fa-house"></i>
+          <span>Home</span>
+        </a>
+        <a href="../menu/menu.html" class="nav-item" title="POS Menu">
+          <i class="fa-solid fa-cookie-bite" class="sidebar-custom-icon"></i>
+          <span>Snacks</span>
+        </a>
+        <a href="charts.html" class="nav-item active" title="Analytics">
+          <i class="fa-solid fa-arrow-trend-up"></i>
+          <span>Charts</span>
+        </a>
+        <a href="../finances/finances.html" class="nav-item" title="Finances &amp; expenses">
+          <i class="fa-solid fa-wallet"></i>
+          <span>Finances &amp; expenses</span>
+        </a>
+      </nav>
+
+      <div class="bottom-nav-icons">
+        <a href="../reports/reports.html" class="nav-item" title="Reports">
+          <i class="fa-regular fa-file-lines"></i>
+          <span>Reports</span>
+        </a>
+        <a href="../settings/settings.html" class="nav-item" title="Settings">
+          <i class="fa-solid fa-gear"></i>
+          <span>Settings</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN CHARTS CONTENT -->
+    <main class="main-dashboard">
+
+      <header class="dash-header">
+        <div class="header-greeting">
+          <h1>Analytics &amp; Charts</h1>
+          <p>Visual breakdown of Galaxy Cafe sales, peak hours, and categories.</p>
+        </div>
+
+        <div class="header-actions">
+          <div class="date-picker">
+            <i class="fa-regular fa-calendar"></i>
+            <span>Today, 16 Nov 2026</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+          <button class="export-btn">
+            <i class="fa-solid fa-download"></i> Export charts
+          </button>
+        </div>
+      </header>
+
+      <!-- KPI Summary -->
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Weekly revenue</span>
+            <span class="kpi-icon orange"><i class="fa-solid fa-dollar-sign"></i></span>
+          </div>
+          <div class="kpi-value">$8,642.00</div>
+          <div class="kpi-trend">
+            <span class="trend-up"><i class="fa-solid fa-arrow-trend-up"></i> +10.4%</span>
+            <span class="trend-sub">vs. last week</span>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Peak hour</span>
+            <span class="kpi-icon teal"><i class="fa-solid fa-receipt"></i></span>
+          </div>
+          <div class="kpi-value">12:00 PM</div>
+          <div class="kpi-trend">
+            <span class="trend-up">41 orders</span>
+            <span class="trend-sub">busiest window</span>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Top category</span>
+            <span class="kpi-icon green"><i class="fa-solid fa-cart-shopping"></i></span>
+          </div>
+          <div class="kpi-value">Drinks</div>
+          <div class="kpi-trend">
+            <span class="trend-up">42% share</span>
+            <span class="trend-sub">of total orders</span>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Repeat customers</span>
+            <span class="kpi-icon amber"><i class="fa-solid fa-user-group"></i></span>
+          </div>
+          <div class="kpi-value">64%</div>
+          <div class="kpi-trend">
+            <span class="trend-up"><i class="fa-solid fa-arrow-trend-up"></i> +4.2%</span>
+            <span class="trend-sub">this month</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Charts Row -->
+      <section class="charts-grid">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Orders by hour</h2>
+              <p class="card-sub">Today · 148 total orders</p>
+            </div>
+            <select class="period-select">
+              <option>Today</option>
+              <option>This week</option>
+              <option>This month</option>
+            </select>
+          </div>
+
+          <div class="bar-chart">
+            <div class="bar-col">
+              <span class="bar-val">12</span>
+              <div class="bar-fill" style="height: 28%;"></div>
+              <span class="bar-lbl">8am</span>
+            </div>
+            <div class="bar-col">
+              <span class="bar-val">26</span>
+              <div class="bar-fill" style="height: 60%;"></div>
+              <span class="bar-lbl">10am</span>
+            </div>
+            <div class="bar-col">
+              <span class="bar-val">41</span>
+              <div class="bar-fill active" style="height: 95%;"></div>
+              <span class="bar-lbl">12pm</span>
+            </div>
+            <div class="bar-col">
+              <span class="bar-val">34</span>
+              <div class="bar-fill active" style="height: 78%;"></div>
+              <span class="bar-lbl">2pm</span>
+            </div>
+            <div class="bar-col">
+              <span class="bar-val">21</span>
+              <div class="bar-fill" style="height: 48%;"></div>
+              <span class="bar-lbl">4pm</span>
+            </div>
+            <div class="bar-col">
+              <span class="bar-val">14</span>
+              <div class="bar-fill" style="height: 32%;"></div>
+              <span class="bar-lbl">6pm</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Orders by category</h2>
+              <p class="card-sub">Today · 148 orders</p>
+            </div>
+          </div>
+
+          <div class="donut-section">
+            <div class="donut-ring">
+              <div class="donut-hole">
+                <span class="donut-num">148</span>
+                <span class="donut-lbl">orders</span>
+              </div>
+            </div>
+
+            <ul class="category-legend">
+              <li><span class="legend-left"><i class="dot orange"></i> Drinks</span><strong>42%</strong></li>
+              <li><span class="legend-left"><i class="dot green"></i> Meals</span><strong>27%</strong></li>
+              <li><span class="legend-left"><i class="dot teal"></i> Sandwiches</span><strong>19%</strong></li>
+              <li><span class="legend-left"><i class="dot gray"></i> Sweets</span><strong>12%</strong></li>
+            </ul>
+          </div>
+
+          <div class="card-footer-note">
+            <span>Most ordered</span>
+            <strong class="orange-text">Drinks · 42%</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- Payment Breakdown Card -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2>Payment method breakdown</h2>
+            <p class="card-sub">How customers paid today ($1,284.00)</p>
+          </div>
+        </div>
+
+        <div class="stock-list">
+          <div class="stock-item">
+            <div class="stock-row">
+              <span>Card / Contactless</span>
+              <strong>68% · $873.12</strong>
+            </div>
+            <div class="progress-bar"><div class="progress-fill orange" style="width: 68%;"></div></div>
+          </div>
+          <div class="stock-item">
+            <div class="stock-row">
+              <span>Cash</span>
+              <strong>24% · $308.16</strong>
+            </div>
+            <div class="progress-bar"><div class="progress-fill green" style="width: 24%;"></div></div>
+          </div>
+          <div class="stock-item">
+            <div class="stock-row">
+              <span>Mobile Wallet</span>
+              <strong>8% · $102.72</strong>
+            </div>
+            <div class="progress-bar"><div class="progress-fill teal" style="width: 8%;"></div></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+</body>
+</html>

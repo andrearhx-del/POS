@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galaxy Cafe — Finances &amp; Expenses</title>
+  <link rel="stylesheet" href="../dashboard/dashboard.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="dashboard-container full-page">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="left-sidebar">
+      <div class="logo-box">
+        <img src="../images/logo.png" alt="Galaxy Cafe Logo">
+      </div>
+
+      <nav class="nav-icons">
+        <a href="../dashboard/dashboard.html" class="nav-item" title="Dashboard Home">
+          <i class="fa-solid fa-house"></i>
+          <span>Home</span>
+        </a>
+        <a href="../menu/menu.html" class="nav-item" title="POS Menu">
+          <i class="fa-solid fa-cookie-bite" class="sidebar-custom-icon"></i>
+          <span>Snacks</span>
+        </a>
+        <a href="../charts/charts.html" class="nav-item" title="Analytics">
+          <i class="fa-solid fa-arrow-trend-up"></i>
+          <span>Charts</span>
+        </a>
+        <a href="finances.html" class="nav-item active" title="Finances &amp; expenses">
+          <i class="fa-solid fa-wallet"></i>
+          <span>Finances &amp; expenses</span>
+        </a>
+      </nav>
+
+      <div class="bottom-nav-icons">
+        <a href="../reports/reports.html" class="nav-item" title="Reports">
+          <i class="fa-regular fa-file-lines"></i>
+          <span>Reports</span>
+        </a>
+        <a href="../settings/settings.html" class="nav-item" title="Settings">
+          <i class="fa-solid fa-gear"></i>
+          <span>Settings</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN FINANCES CONTENT -->
+    <main class="main-dashboard">
+
+      <header class="dash-header">
+        <div class="header-greeting">
+          <h1>Finances &amp; Expenses</h1>
+          <p>Monitor café revenue, supplier costs, and net profit.</p>
+        </div>
+
+        <div class="header-actions">
+          <div class="date-picker">
+            <i class="fa-regular fa-calendar"></i>
+            <span>This Week · Nov 2026</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+          <button class="export-btn">
+            <i class="fa-solid fa-download"></i> Export ledger
+          </button>
+        </div>
+      </header>
+
+      <!-- Financial Summary KPIs -->
+      <section class="kpi-grid-3">
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Gross revenue (Week)</span>
+            <span class="kpi-icon green"><i class="fa-solid fa-dollar-sign"></i></span>
+          </div>
+          <div class="kpi-value">$8,642.00</div>
+          <div class="kpi-trend">
+            <span class="trend-up"><i class="fa-solid fa-arrow-trend-up"></i> +10.4%</span>
+            <span class="trend-sub">vs. last week</span>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Total expenses (Week)</span>
+            <span class="kpi-icon red"><i class="fa-solid fa-wallet"></i></span>
+          </div>
+          <div class="kpi-value">$2,415.00</div>
+          <div class="kpi-trend">
+            <span class="trend-sub">Ingredients, packaging &amp; utilities</span>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Net profit</span>
+            <span class="kpi-icon teal"><i class="fa-solid fa-arrow-trend-up"></i></span>
+          </div>
+          <div class="kpi-value">$6,227.00</div>
+          <div class="kpi-trend">
+            <span class="trend-up">72.1% margin</span>
+            <span class="trend-sub">after expenses</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Add Expense Form Card -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2>Record new expense</h2>
+            <p class="card-sub">Log supplier purchases, restocks, or utility bills.</p>
+          </div>
+        </div>
+
+        <form class="expense-form">
+          <div class="field-group">
+            <label for="exp-desc">Description</label>
+            <input type="text" id="exp-desc" placeholder="e.g. Arabica Coffee Beans 5kg">
+          </div>
+          <div class="field-group">
+            <label for="exp-cat">Category</label>
+            <select id="exp-cat">
+              <option>Ingredients</option>
+              <option>Packaging</option>
+              <option>Utilities</option>
+              <option>Staff &amp; Payroll</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="exp-amt">Amount ($)</label>
+            <input type="number" id="exp-amt" placeholder="0.00" min="0" step="0.01">
+          </div>
+          <button type="submit" class="export-btn">
+            <i class="fa-solid fa-plus"></i> Add Expense
+          </button>
+        </form>
+      </section>
+
+      <!-- Expenses Table -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2>Expense ledger</h2>
+            <p class="card-sub">Recent café outgoing payments.</p>
+          </div>
+        </div>
+
+        <table class="tx-table">
+          <thead>
+            <tr>
+              <th>Expense ID</th>
+              <th>Date</th>
+              <th>Description</th>
+              <th>Category</th>
+              <th>Payment</th>
+              <th class="text-right">Amount</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="tx-id">#EX-0094</td>
+              <td class="muted">16 Nov 2026</td>
+              <td>Fresh Dairy &amp; Oat Milk</td>
+              <td>Ingredients</td>
+              <td>Card</td>
+              <td class="text-right bold">$185.00</td>
+              <td><span class="badge paid">&bull; Paid</span></td>
+            </tr>
+            <tr>
+              <td class="tx-id">#EX-0093</td>
+              <td class="muted">15 Nov 2026</td>
+              <td>Takeaway Cups &amp; Napkins</td>
+              <td>Packaging</td>
+              <td>Card</td>
+              <td class="text-right bold">$140.00</td>
+              <td><span class="badge paid">&bull; Paid</span></td>
+            </tr>
+            <tr>
+              <td class="tx-id">#EX-0092</td>
+              <td class="muted">14 Nov 2026</td>
+              <td>Bakery Flour &amp; Chocolate Chips</td>
+              <td>Ingredients</td>
+              <td>Cash</td>
+              <td class="text-right bold">$290.00</td>
+              <td><span class="badge pending">&bull; Pending</span></td>
+            </tr>
+            <tr>
+              <td class="tx-id">#EX-0091</td>
+              <td class="muted">12 Nov 2026</td>
+              <td>Electricity &amp; Water Bill</td>
+              <td>Utilities</td>
+              <td>Bank</td>
+              <td class="text-right bold">$320.00</td>
+              <td><span class="badge paid">&bull; Paid</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="table-footer">
+          <span>Showing 4 recent expenses</span>
+          <span>All amounts in USD</span>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+</body>
+</html>

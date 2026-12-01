@@ -50,6 +50,13 @@ body {
   margin-top: -30px;
 }
 
+.sidebar-custom-icon{
+  width: 22px; 
+  height: 22px; 
+  object-fit: contain;
+}
+
+
 .nav-item {
   color: #111111;
   text-decoration: none;
@@ -165,6 +172,11 @@ body {
   flex-wrap: wrap;
 }
 
+.cat-custom-icon{
+  width: 16px; 
+  height: 16px;
+   object-fit: contain;
+}
 .cat-btn {
   background-color: #ffffff;
   border: none;

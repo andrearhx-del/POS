@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galaxy Cafe — Settings</title>
+  <link rel="stylesheet" href="../dashboard/dashboard.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../settings/settings.css">
+
+</head>
+<body>
+
+  <div class="dashboard-container full-page">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="left-sidebar">
+      <div class="logo-box">
+        <img src="../images/logo.png" alt="Galaxy Cafe Logo">
+      </div>
+
+      <nav class="nav-icons">
+        <a href="../dashboard/dashboard.html" class="nav-item" title="Dashboard Home">
+          <i class="fa-solid fa-house"></i>
+          <span>Home</span>
+        </a>
+        <a href="../menu/menu.html" class="nav-item" title="POS Menu">
+         <i class="fa-solid fa-cookie-bite" class="sidebar-custom-icon"></i>
+          <span>Snacks</span>
+        </a>
+        <a href="../charts/charts.html" class="nav-item" title="Analytics">
+          <i class="fa-solid fa-arrow-trend-up"></i>
+          <span>Charts</span>
+        </a>
+        <a href="../finances/finances.html" class="nav-item" title="Finances &amp; expenses">
+          <i class="fa-solid fa-wallet"></i>
+          <span>Finances &amp; expenses</span>
+        </a>
+      </nav>
+
+      <div class="bottom-nav-icons">
+        <a href="../reports/reports.html" class="nav-item" title="Reports">
+          <i class="fa-regular fa-file-lines"></i>
+          <span>Reports</span>
+        </a>
+        <a href="settings.html" class="nav-item active" title="Settings">
+          <i class="fa-solid fa-gear"></i>
+          <span>Settings</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN SETTINGS CONTENT -->
+    <main class="main-dashboard">
+
+      <header class="dash-header">
+        <div class="header-greeting">
+          <h1>POS Settings</h1>
+          <p>Manage Galaxy Cafe store details, tax rate, and register options.</p>
+        </div>
+      </header>
+
+      <form class="settings-grid">
+        <!-- Left Card: Store Profile -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2>Store information</h2>
+              <p class="card-sub">Details printed on customer receipts.</p>
+            </div>
+            <span class="kpi-icon orange"><i class="fa-solid fa-store"></i></span>
+          </div>
+
+          <div class="settings-stack">
+            <div class="field-group">
+              <label for="store-name">Café Name</label>
+              <input type="text" id="store-name" value="Galaxy Cafe">
+            </div>
+            <div class="field-group">
+              <label for="store-phone">Phone Number</label>
+              <input type="text" id="store-phone" value="+1 (555) 234-8910">
+            </div>
+            <div class="field-group">
+              <label for="store-addr">Address</label>
+              <input type="text" id="store-addr" value="42 Orbit Avenue, Downtown">
+            </div>
+            <div class="field-group">
+              <label for="receipt-msg">Receipt Footer Message</label>
+              <input type="text" id="receipt-msg" value="Thank you for visiting Galaxy Cafe!">
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Card: Tax & Preferences -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2>Tax &amp; register preferences</h2>
+              <p class="card-sub">Configure checkout and alert behavior.</p>
+            </div>
+            <span class="kpi-icon teal"><i class="fa-solid fa-sliders"></i></span>
+          </div>
+
+          <div class="settings-stack">
+            <div class="field-group">
+              <label for="tax-rate">Sales Tax Rate (%)</label>
+              <input type="number" id="tax-rate" value="8.0" step="0.1" min="0">
+            </div>
+            <div class="field-group">
+              <label for="currency">Currency</label>
+              <select id="currency">
+                <option selected>USD ($)</option>
+                <option>EUR (€)</option>
+                <option>GBP (£)</option>
+              </select>
+            </div>
+
+            <label class="toggle-item">
+              <span>Auto-print receipt after payment</span>
+              <input type="checkbox" checked>
+            </label>
+            <label class="toggle-item">
+              <span>Show low-stock alerts on dashboard</span>
+              <input type="checkbox" checked>
+            </label>
+            <label class="toggle-item">
+              <span>Enable sound on new order</span>
+              <input type="checkbox">
+            </label>
+          </div>
+
+          <div class="settings-actions">
+            <button type="reset" class="quick-btn outline" style="width: auto; padding: 8px 16px;">Reset</button>
+            <button type="submit" class="export-btn">
+              <i class="fa-solid fa-check"></i> Save changes
+            </button>
+          </div>
+        </section>
+      </form>
+
+    </main>
+  </div>
+
+</body>
+</html>
