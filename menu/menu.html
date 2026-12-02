@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>POS System UI</title>
+  <title>Galaxy Cafe — Cashier POS</title>
   <link rel="stylesheet" href="menu.css">
   <!-- Font Awesome CDN for Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -11,529 +11,596 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-<script>
-  // Attach image preview & "+ Add item" form
-  let uploadedImgUrl = '../images/sandwich.jpg';
-  const fileInput = document.querySelector('.attach-btn input[type="file"]');
-  const newItemForm = document.querySelector('.new-item-form');
-  const menuGrid = document.querySelector('.menu-grid');
 
-  fileInput.addEventListener('change', (e) => {
-    const file = e.target.files[0];
-    if (file) uploadedImgUrl = URL.createObjectURL(file);
-  });
-
-  newItemForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = document.getElementById('item-name').value.trim();
-    const category = document.getElementById('item-category').value;
-    const rawPrice = document.getElementById('item-price').value.replace(/[^0-9.]/g, '');
-    const price = parseFloat(rawPrice) || 0;
-    if (!name || !category) return;
-
-    const card = document.createElement('div');
-    card.className = 'menu-card';
-    card.dataset.category = category;
-    card.innerHTML = `
-      <div class="card-top">
-        <img src="${uploadedImgUrl}" alt="${name}">
-        <div class="card-info">
-          <h3>${name}</h3>
-          <p>Freshly added item</p>
-          <span class="status">Available</span>
-        </div>
-      </div>
-      <div class="card-bottom">
-        <span class="price">$${price.toFixed(2)}</span>
-        <div class="qty-control">
-          <button class="qty-btn">-</button><span>1</span><button class="qty-btn">+</button>
-        </div>
-        <button class="add-btn">Add</button>
-      </div>
-    `;
-    menuGrid.prepend(card);
-    newItemForm.reset();
-    uploadedImgUrl = '../images/sandwich.jpg';
-  });
-
-  // "Continue To Payment" checkout reset
-  document.querySelector('.pay-btn').addEventListener('click', () => {
-    const total = document.querySelector('.total-amount').textContent;
-    if (total === '$0.00') return;
-    alert('Payment processed for ' + total);
-    document.querySelector('.order-items').innerHTML = '';
-    document.querySelector('.total-amount').textContent = '$0.00';
-  });
-</script>
   <div class="pos-container">
-    
-    <!-- LEFT SIDEBAR NAVIGATION -->
-    <aside class="left-sidebar">
-      <div class="logo-box">
-        <img src="../images/logo.png" alt="Cafe Logo">
-      </div>
 
-      <nav class="nav-icons">
-        <a href="../dashboard/dashboard.html" class="nav-item">
-          <i class="fa-solid fa-house"></i>
-          <span>Home</span>
-        </a>
-        <a href="../menu/menu.html" class="nav-item active">
-          <i class="fa-solid fa-cookie-bite" class="sidebar-custom-icon"></i>
-          <span>Snacks</span>
-        </a>
-        <a href="../charts/charts.html" class="nav-item">
-          <i class="fa-solid fa-arrow-trend-up"></i>
-          <span>Charts</span>
-        </a>
-        <a href="../finances/finances.html" class="nav-item">
-          <i class="fa-solid fa-wallet"></i>
-          <span>Finances &amp; expenses</span>
-        </a>
-      </nav>
-
-      <div class="bottom-nav-icons">
-        <a href="../reports/reports.html" class="nav-item">
-          <i class="fa-regular fa-file-lines"></i>
-          <span>Reports</span>
-        </a>
-        <a href="../settings/settings.html" class="nav-item">
-          <i class="fa-solid fa-gear"></i>
-          <span>Settings</span>
-        </a>
-      </div>
-    </aside>
-    
-
-    <!-- MAIN CONTENT AREA -->
+    <!-- LEFT / MAIN: CASHIER CATALOG -->
     <main class="main-content">
-      
-      <!-- Scrollable Menu Section -->
-      <div class="menu-area">
-        <!-- Top Header -->
-        <header class="top-header">
-          <h1>Welcome, User</h1>
-          <div class="search-controls">
-            <div class="search-bar">
-              <i class="fa-solid fa-magnifying-glass"></i>
-              <input type="text" placeholder="Search Menu">
-            </div>
-            <button class="filter-btn" title="Filter">
-              <i class="fa-solid fa-filter"></i>
-            </button>
-          </div>
-        </header>
 
-        <!-- Category Filter Tabs -->
-        <div class="categories">
-          <button class="cat-btn active">
-            <i class="fa-solid fa-bars"></i> All Items
-          </button>
-          <button class="cat-btn">
-            <i class="fa-solid fa-cookie-bite"></i> Biscuits
-          </button>
-          <button class="cat-btn">
-            <i class="fa-solid fa-mug-hot"></i> Drinks
-          </button>
-          <button class="cat-btn">
-            <i class="fa-solid fa-utensils"></i> Meal
-          </button>
-          <button class="cat-btn">
-            <i class="fa-solid fa-candy-cane"></i> Sweets
-          </button>
-          <button class="cat-btn">
-            <img src="../images/sides-icon.png" alt="sides icon" class="cat-custom-icon">Sides
-          </button>
-          <button class="cat-btn">
-            <i class="fa-solid fa-burger"></i> Sandwiches
-          </button>
+      <!-- Cashier Top Bar -->
+      <header class="top-header">
+        <div class="cashier-brand">
+          <div class="logo-box">
+            <img src="../images/logo.png" alt="Cafe Logo">
+          </div>
+          <div>
+            <h1>Cashier Register</h1>
+            <div class="register-meta">
+              <span class="shift-dot"></span>
+              <span>Register #01 &bull; Cashier: User</span>
+            </div>
+          </div>
         </div>
 
-        <!-- Product Grid (12 Cards) -->
-        <section class="menu-grid">
-          
-          <!-- Card 1 -->
-          <div class="menu-card">
-            <div class="card-top">
-              <img src="..\images\sandwich.jpg" alt="Bacon Lettuce Turkey Sandwich">
-              <div class="card-info">
-                <h3>Bacon Lettuce Turkey Sandwich</h3>
-                <p>Sammy food tasty crisp with a tangy flavour. Pickles, Mustard, Mayo</p>
-                <span class="status">Available</span>
-              </div>
-            </div>
-            <div class="card-bottom">
-              <span class="price">$10.00</span>
-              <div class="qty-control">
-                <button class="qty-btn">-</button>
-                <span>1</span>
-                <button class="qty-btn">+</button>
-              </div>
-              <button class="add-btn">Add</button>
-            </div>
+        <div class="search-controls">
+          <div class="search-bar">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="menu-search" placeholder="Search item or SKU...">
           </div>
+          <button class="filter-btn" id="stock-filter-btn" title="Show Available Only">
+            <i class="fa-solid fa-filter"></i>
+          </button>
+        </div>
+      </header>
 
-          <!-- Card 2 -->
-          <div class="menu-card">
-            <div class="card-top">
-              <img src="..\images\sandwich.jpg" alt="Bacon Lettuce Turkey Sandwich">
-              <div class="card-info">
-                <h3>Bacon Lettuce Turkey Sandwich</h3>
-                <p>Sammy food tasty crisp with a tangy flavour. Pickles, Mustard, Mayo</p>
-                <span class="status">Available</span>
-              </div>
-            </div>
-            <div class="card-bottom">
-              <span class="price">$10.00</span>
-              <div class="qty-control">
-                <button class="qty-btn">-</button>
-                <span>1</span>
-                <button class="qty-btn">+</button>
-              </div>
-              <button class="add-btn">Add</button>
-            </div>
-          </div>
-
-          <!-- Card 3 -->
-          <div class="menu-card">
-            <div class="card-top">
-              <img src="..\images\sandwich.jpg" alt="Bacon Lettuce Turkey Sandwich">
-              <div class="card-info">
-                <h3>Bacon Lettuce Turkey Sandwich</h3>
-                <p>Sammy food tasty crisp with a tangy flavour. Pickles, Mustard, Mayo</p>
-                <span class="status">Available</span>
-              </div>
-            </div>
-            <div class="card-bottom">
-              <span class="price">$10.00</span>
-              <div class="qty-control">
-                <button class="qty-btn">-</button>
-                <span>1</span>
-                <button class="qty-btn">+</button>
-              </div>
-              <button class="add-btn">Add</button>
-            </div>
-          </div>
-
-          <!-- Card 4 -->
-          <div class="menu-card">
-            <div class="card-top">
-              <img src="..\images\sandwich.jpg" alt="Bacon Lettuce Turkey Sandwich">
-              <div class="card-info">
-                <h3>Bacon Lettuce Turkey Sandwich</h3>
-                <p>Sammy food tasty crisp with a tangy flavour. Pickles, Mustard, Mayo</p>
-                <span class="status">Available</span>
-              </div>
-            </div>
-            <div class="card-bottom">
-              <span class="price">$10.00</span>
-              <div class="qty-control">
-                <button class="qty-btn">-</button>
-                <span>1</span>
-                <button class="qty-btn">+</button>
-              </div>
-              <button class="add-btn">Add</button>
-            </div>
-          </div>
-
-          <!-- Card 5 -->
-          <div class="menu-card">
-            <div class="card-top">
-              <img src="..\images\sandwich.jpg" alt="Bacon Lettuce Turkey Sandwich">
-              <div class="card-info">
-                <h3>Bacon Lettuce Turkey Sandwich</h3>
-                <p>Sammy food tasty crisp with a tangy flavour. Pickles, Mustard, Mayo</p>
-                <span class="status">Available</span>
-              </div>
-            </div>
-            <div class="card-bottom">
-              <span class="price">$10.00</span>
-              <div class="qty-control">
-                <button class="qty-btn">-</button>
-                <span>1</span>
-                <button class="qty-btn">+</button>
-              </div>
-              <button class="add-btn">Add</button>
-            </div>
-          </div>
-
-          <!-- Card 6 -->
-          <div class="menu-card">
-            <div class="card-top">
-              <img src="..\images\sandwich.jpg" alt="Bacon Lettuce Turkey Sandwich">
-              <div class="card-info">
-                <h3>Bacon Lettuce Turkey Sandwich</h3>
-                <p>Sammy food tasty crisp with a tangy flavour. Pickles, Mustard, Mayo</p>
-                <span class="status">Available</span>
-              </div>
-            </div>
-            <div class="card-bottom">
-              <span class="price">$10.00</span>
-              <div class="qty-control">
-                <button class="qty-btn">-</button>
-                <span>1</span>
-                <button class="qty-btn">+</button>
-              </div>
-              <button class="add-btn">Add</button>
-            </div>
-          </div>
-
-          <!-- Card 7 -->
-          <div class="menu-card">
-            <div class="card-top">
-              <img src="..\images\sandwich.jpg" alt="Bacon Lettuce Turkey Sandwich">
-              <div class="card-info">
-                <h3>Bacon Lettuce Turkey Sandwich</h3>
-                <p>Sammy food tasty crisp with a tangy flavour. Pickles, Mustard, Mayo</p>
-                <span class="status">Available</span>
-              </div>
-            </div>
-            <div class="card-bottom">
-              <span class="price">$10.00</span>
-              <div class="qty-control">
-                <button class="qty-btn">-</button>
-                <span>1</span>
-                <button class="qty-btn">+</button>
-              </div>
-              <button class="add-btn">Add</button>
-            </div>
-          </div>
-
-          <!-- Card 8 -->
-          <div class="menu-card">
-            <div class="card-top">
-              <img src="..\images\sandwich.jpg" alt="Bacon Lettuce Turkey Sandwich">
-              <div class="card-info">
-                <h3>Bacon Lettuce Turkey Sandwich</h3>
-                <p>Sammy food tasty crisp with a tangy flavour. Pickles, Mustard, Mayo</p>
-                <span class="status">Available</span>
-              </div>
-            </div>
-            <div class="card-bottom">
-              <span class="price">$10.00</span>
-              <div class="qty-control">
-                <button class="qty-btn">-</button>
-                <span>1</span>
-                <button class="qty-btn">+</button>
-              </div>
-              <button class="add-btn">Add</button>
-            </div>
-          </div>
-
-          <!-- Card 9 -->
-          <div class="menu-card">
-            <div class="card-top">
-              <img src="..\images\sandwich.jpg" alt="Bacon Lettuce Turkey Sandwich">
-              <div class="card-info">
-                <h3>Bacon Lettuce Turkey Sandwich</h3>
-                <p>Sammy food tasty crisp with a tangy flavour. Pickles, Mustard, Mayo</p>
-                <span class="status">Available</span>
-              </div>
-            </div>
-            <div class="card-bottom">
-              <span class="price">$10.00</span>
-              <div class="qty-control">
-                <button class="qty-btn">-</button>
-                <span>1</span>
-                <button class="qty-btn">+</button>
-              </div>
-              <button class="add-btn">Add</button>
-            </div>
-          </div>
-
-          <!-- Card 10 -->
-          <div class="menu-card">
-            <div class="card-top">
-              <img src="..\images\sandwich.jpg" alt="Bacon Lettuce Turkey Sandwich">
-              <div class="card-info">
-                <h3>Bacon Lettuce Turkey Sandwich</h3>
-                <p>Sammy food tasty crisp with a tangy flavour. Pickles, Mustard, Mayo</p>
-                <span class="status">Available</span>
-              </div>
-            </div>
-            <div class="card-bottom">
-              <span class="price">$10.00</span>
-              <div class="qty-control">
-                <button class="qty-btn">-</button>
-                <span>1</span>
-                <button class="qty-btn">+</button>
-              </div>
-              <button class="add-btn">Add</button>
-            </div>
-          </div>
-
-          <!-- Card 11 -->
-          <div class="menu-card">
-            <div class="card-top">
-              <img src="..\images\sandwich.jpg" alt="Bacon Lettuce Turkey Sandwich">
-              <div class="card-info">
-                <h3>Bacon Lettuce Turkey Sandwich</h3>
-                <p>Sammy food tasty crisp with a tangy flavour. Pickles, Mustard, Mayo</p>
-                <span class="status">Available</span>
-              </div>
-            </div>
-            <div class="card-bottom">
-              <span class="price">$10.00</span>
-              <div class="qty-control">
-                <button class="qty-btn">-</button>
-                <span>1</span>
-                <button class="qty-btn">+</button>
-              </div>
-              <button class="add-btn">Add</button>
-            </div>
-          </div>
-
-          <!-- Card 12 -->
-          <div class="menu-card">
-            <div class="card-top">
-              <img src="..\images\sandwich.jpg" alt="Bacon Lettuce Turkey Sandwich">
-              <div class="card-info">
-                <h3>Bacon Lettuce Turkey Sandwich</h3>
-                <p>Sammy food tasty crisp with a tangy flavour. Pickles, Mustard, Mayo</p>
-                <span class="status">Available</span>
-              </div>
-            </div>
-            <div class="card-bottom">
-              <span class="price">$10.00</span>
-              <div class="qty-control">
-                <button class="qty-btn">-</button>
-                <span>1</span>
-                <button class="qty-btn">+</button>
-              </div>
-              <button class="add-btn">Add</button>
-            </div>
-          </div>
-
-        </section>
+      <!-- Category Filter Tabs -->
+      <div class="categories">
+        <button class="cat-btn active" data-category="all">
+          <i class="fa-solid fa-bars"></i> All Items
+        </button>
+        <button class="cat-btn" data-category="biscuits">
+          <i class="fa-solid fa-cookie-bite"></i> Biscuits
+        </button>
+        <button class="cat-btn" data-category="drinks">
+          <i class="fa-solid fa-mug-hot"></i> Drinks
+        </button>
+        <button class="cat-btn" data-category="meal">
+          <i class="fa-solid fa-utensils"></i> Meal
+        </button>
+        <button class="cat-btn" data-category="sweets">
+          <i class="fa-solid fa-candy-cane"></i> Sweets
+        </button>
+        <button class="cat-btn" data-category="sides">
+          <img src="../images/sides-icon.png" alt="sides icon" class="cat-custom-icon"> Sides
+        </button>
+        <button class="cat-btn" data-category="sandwiches">
+          <i class="fa-solid fa-burger"></i> Sandwiches
+        </button>
       </div>
 
-      <!-- NEW SHOP ITEM FOOTER PANEL -->
-      <section class="new-item-panel">
-        <div class="new-item-header">
-          <div class="new-item-title">
-            <h3>New shop item</h3>
-            <span>Add a product to your shop</span>
+      <!-- Product Grid -->
+      <section class="menu-grid" id="menu-grid">
+
+        <!-- Card 1 -->
+        <div class="menu-card" data-category="sandwiches" data-available="true">
+          <div class="card-top">
+            <img src="../images/sandwich.jpg" alt="Bacon Lettuce Turkey Sandwich">
+            <div class="card-info">
+              <h3>Bacon Lettuce Turkey Sandwich</h3>
+              <p>Crisp bacon, turkey, pickles, mustard &amp; mayo</p>
+              <span class="status">Available</span>
+            </div>
           </div>
-          <label class="attach-btn">
-            <i class="fa-regular fa-image"></i> Attach image
-            <input type="file" accept="image/*" hidden>
-          </label>
+          <div class="card-bottom">
+            <span class="price">$10.00</span>
+            <button class="add-btn">+ Add</button>
+          </div>
         </div>
 
-        <form class="new-item-form">
-          <div class="form-group item-name-group">
-            <label for="item-name">Item name</label>
-            <input type="text" id="item-name" placeholder="Enter item name">
+        <!-- Card 2 -->
+        <div class="menu-card" data-category="biscuits" data-available="true">
+          <div class="card-top">
+            <img src="../images/cookie.jpg" alt="Chocolate Chip Cookies">
+            <div class="card-info">
+              <h3>Chocolate Chip Cookies</h3>
+              <p>Warm baked butter biscuit with dark chocolate chunks</p>
+              <span class="status">Available</span>
+            </div>
           </div>
-
-          <div class="form-group category-group">
-            <label for="item-category">Category</label>
-            <select id="item-category">
-              <option value="" disabled selected>Choose category</option>
-              <option value="biscuits">Biscuits</option>
-              <option value="drinks">Drinks</option>
-              <option value="meal">Meal</option>
-              <option value="sweets">Sweets</option>
-              <option value="sides">Sides</option>
-              <option value="sandwiches">Sandwiches</option>
-            </select>
+          <div class="card-bottom">
+            <span class="price">$2.00</span>
+            <button class="add-btn">+ Add</button>
           </div>
+        </div>
 
-          <div class="form-group price-group">
-            <label for="item-price">Price</label>
-            <input type="text" id="item-price" placeholder="$ 0.00">
+        <!-- Card 3 -->
+        <div class="menu-card" data-category="drinks" data-available="true">
+          <div class="card-top">
+            <img src="../images/cookie.jpg" alt="Iced Caramel Latte">
+            <div class="card-info">
+              <h3>Iced Caramel Latte</h3>
+              <p>Double espresso, cold milk &amp; house caramel</p>
+              <span class="status">Available</span>
+            </div>
           </div>
-
-          <div class="form-group stock-group">
-            <label for="item-stock">Stock</label>
-            <input type="number" id="item-stock" placeholder="0" min="0">
+          <div class="card-bottom">
+            <span class="price">$4.75</span>
+            <button class="add-btn">+ Add</button>
           </div>
+        </div>
 
-          <button type="submit" class="submit-item-btn">+ Add item</button>
-        </form>
+        <!-- Card 4 -->
+        <div class="menu-card" data-category="meal" data-available="true">
+          <div class="card-top">
+            <img src="../images/sandwich.jpg" alt="Crispy Chicken Wrap Meal">
+            <div class="card-info">
+              <h3>Crispy Chicken Wrap Meal</h3>
+              <p>Grilled tortilla wrap with seasoned fries &amp; dip</p>
+              <span class="status">Available</span>
+            </div>
+          </div>
+          <div class="card-bottom">
+            <span class="price">$11.50</span>
+            <button class="add-btn">+ Add</button>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="menu-card" data-category="sweets" data-available="true">
+          <div class="card-top">
+            <img src="../images/cookie.jpg" alt="Fudge Brownie">
+            <div class="card-info">
+              <h3>Fudge Brownie</h3>
+              <p>Rich cocoa square topped with sea salt</p>
+              <span class="status">Available</span>
+            </div>
+          </div>
+          <div class="card-bottom">
+            <span class="price">$3.50</span>
+            <button class="add-btn">+ Add</button>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="menu-card" data-category="sides" data-available="true">
+          <div class="card-top">
+            <img src="../images/sandwich.jpg" alt="Seasoned Wedges">
+            <div class="card-info">
+              <h3>Seasoned Potato Wedges</h3>
+              <p>Golden crispy wedges with garlic herb aioli</p>
+              <span class="status">Available</span>
+            </div>
+          </div>
+          <div class="card-bottom">
+            <span class="price">$4.00</span>
+            <button class="add-btn">+ Add</button>
+          </div>
+        </div>
+
+        <!-- Card 7 -->
+        <div class="menu-card" data-category="drinks" data-available="true">
+          <div class="card-top">
+            <img src="../images/cookie.jpg" alt="Cappuccino">
+            <div class="card-info">
+              <h3>Classic Cappuccino</h3>
+              <p>Rich espresso shot with velvety steamed milk foam</p>
+              <span class="status">Available</span>
+            </div>
+          </div>
+          <div class="card-bottom">
+            <span class="price">$4.50</span>
+            <button class="add-btn">+ Add</button>
+          </div>
+        </div>
+
+        <!-- Card 8 -->
+        <div class="menu-card" data-category="sandwiches" data-available="true">
+          <div class="card-top">
+            <img src="../images/sandwich.jpg" alt="Grilled Cheese Melt">
+            <div class="card-info">
+              <h3>Grilled Cheese Melt</h3>
+              <p>Aged cheddar &amp; mozzarella on toasted sourdough</p>
+              <span class="status">Available</span>
+            </div>
+          </div>
+          <div class="card-bottom">
+            <span class="price">$8.00</span>
+            <button class="add-btn">+ Add</button>
+          </div>
+        </div>
+
+        <!-- Card 9 -->
+        <div class="menu-card" data-category="biscuits" data-available="true">
+          <div class="card-top">
+            <img src="../images/cookie.jpg" alt="Oatmeal Raisin Biscuit">
+            <div class="card-info">
+              <h3>Oatmeal Raisin Biscuit</h3>
+              <p>Spiced cinnamon oats with chewy golden raisins</p>
+              <span class="status">Available</span>
+            </div>
+          </div>
+          <div class="card-bottom">
+            <span class="price">$2.25</span>
+            <button class="add-btn">+ Add</button>
+          </div>
+        </div>
+
+        <!-- Card 10 -->
+        <div class="menu-card" data-category="meal" data-available="true">
+          <div class="card-top">
+            <img src="../images/sandwich.jpg" alt="Club Sandwich Combo">
+            <div class="card-info">
+              <h3>Club Sandwich Combo</h3>
+              <p>Triple-decker turkey club served with house drink</p>
+              <span class="status">Available</span>
+            </div>
+          </div>
+          <div class="card-bottom">
+            <span class="price">$13.00</span>
+            <button class="add-btn">+ Add</button>
+          </div>
+        </div>
+
+        <!-- Card 11 -->
+        <div class="menu-card" data-category="sweets" data-available="false">
+          <div class="card-top">
+            <img src="../images/cookie.jpg" alt="Glazed Cinnamon Roll">
+            <div class="card-info">
+              <h3>Glazed Cinnamon Roll</h3>
+              <p>Soft brioche swirl with vanilla cream frosting</p>
+              <span class="status out">Sold Out</span>
+            </div>
+          </div>
+          <div class="card-bottom">
+            <span class="price">$3.75</span>
+            <button class="add-btn" disabled>Sold Out</button>
+          </div>
+        </div>
+
+        <!-- Card 12 -->
+        <div class="menu-card" data-category="sides" data-available="true">
+          <div class="card-top">
+            <img src="../images/sandwich.jpg" alt="Garden Side Salad">
+            <div class="card-info">
+              <h3>Garden Side Salad</h3>
+              <p>Mixed greens, cherry tomatoes &amp; lemon dressing</p>
+              <span class="status">Available</span>
+            </div>
+          </div>
+          <div class="card-bottom">
+            <span class="price">$4.50</span>
+            <button class="add-btn">+ Add</button>
+          </div>
+        </div>
+
       </section>
-
     </main>
 
-    <!-- RIGHT SIDEBAR (ORDER DETAILS) -->
+    <!-- RIGHT SIDEBAR: ACTIVE TICKET & CHECKOUT -->
     <aside class="right-sidebar">
-      <div class="date-display">Monday, 16 November 2026</div>
-      
-      <h2>Order Details</h2>
-
-      <div class="order-items">
-        
-        <!-- Order Item 1 -->
-        <div class="order-item">
-          <img src="..\images\cookie.jpg" alt="Cookies">
-          <div class="order-item-details">
-            <h4>Cookies</h4>
-            <div class="order-item-controls">
-              <button class="delete-btn" title="Remove Item">
-                <i class="fa-solid fa-trash-can"></i>
-              </button>
-              <span class="item-price">$ 2.00</span>
-              <div class="order-qty">
-                <button class="sq-btn">-</button>
-                <span>01</span>
-                <button class="sq-btn">+</button>
-              </div>
-            </div>
-          </div>
+      <div class="ticket-top">
+        <div class="ticket-header-row">
+          <span class="order-badge">Order <strong id="order-number">#0149</strong></span>
+          <span class="date-display">Mon, 16 Nov 2026</span>
         </div>
 
-        <!-- Order Item 2 -->
-        <div class="order-item">
-          <img src="..\images\cookie.jpg" alt="Cookies">
-          <div class="order-item-details">
-            <h4>Cookies</h4>
-            <div class="order-item-controls">
-              <button class="delete-btn" title="Remove Item">
-                <i class="fa-solid fa-trash-can"></i>
-              </button>
-              <span class="item-price">$ 2.00</span>
-              <div class="order-qty">
-                <button class="sq-btn">-</button>
-                <span>01</span>
-                <button class="sq-btn">+</button>
-              </div>
-            </div>
-          </div>
+        <div class="ticket-title-row">
+          <h2>Current Order</h2>
+          <button class="clear-btn" id="clear-order-btn" title="Clear all items">
+            <i class="fa-solid fa-rotate-right"></i> Clear
+          </button>
         </div>
 
-        <!-- Order Item 3 -->
-        <div class="order-item">
-          <img src="..\images\cookie.jpg" alt="Cookies">
-          <div class="order-item-details">
-            <h4>Cookies</h4>
-            <div class="order-item-controls">
-              <button class="delete-btn" title="Remove Item">
-                <i class="fa-solid fa-trash-can"></i>
-              </button>
-              <span class="item-price">$ 2.00</span>
-              <div class="order-qty">
-                <button class="sq-btn">-</button>
-                <span>01</span>
-                <button class="sq-btn">+</button>
-              </div>
-            </div>
-          </div>
+        <!-- Dine-In / Takeaway Switch -->
+        <div class="order-type-toggle">
+          <button class="type-btn active" data-type="Dine-In">
+            <i class="fa-solid fa-utensils"></i> Dine-In
+          </button>
+          <button class="type-btn" data-type="Takeaway">
+            <i class="fa-solid fa-bag-shopping"></i> Takeaway
+          </button>
         </div>
-
       </div>
 
-      <!-- Checkout Section -->
+      <!-- Order Line Items -->
+      <div class="order-items" id="order-items">
+        <div class="order-item" data-price="2.00">
+          <img src="../images/cookie.jpg" alt="Chocolate Chip Cookies">
+          <div class="order-item-details">
+            <h4>Chocolate Chip Cookies</h4>
+            <div class="order-item-controls">
+              <button class="delete-btn" title="Remove Item">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+              <span class="item-price">$2.00</span>
+              <div class="order-qty">
+                <button class="sq-btn minus">-</button>
+                <span class="qty-val">03</span>
+                <button class="sq-btn plus">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Checkout & Payment Calculator -->
       <div class="checkout-section">
-        <div class="total-row">
-          <span>Total:</span>
-          <span class="total-amount">$6.00</span>
+        <div class="summary-rows">
+          <div class="summary-line">
+            <span>Subtotal</span>
+            <span id="subtotal-amount">$6.00</span>
+          </div>
+          <div class="summary-line">
+            <span>Tax (8%)</span>
+            <span id="tax-amount">$0.48</span>
+          </div>
+          <div class="total-row">
+            <span>Total:</span>
+            <span class="total-amount" id="total-amount">$6.48</span>
+          </div>
         </div>
-        <button class="pay-btn">Continue To Payment</button>
-      </div>
 
+        <!-- Payment Method -->
+        <div class="payment-methods">
+          <button class="pay-method-btn active" data-method="Cash">
+            <i class="fa-solid fa-money-bill-wave"></i> Cash
+          </button>
+          <button class="pay-method-btn" data-method="Card">
+            <i class="fa-solid fa-credit-card"></i> Card
+          </button>
+          <button class="pay-method-btn" data-method="Mobile">
+            <i class="fa-solid fa-mobile-screen-button"></i> Mobile
+          </button>
+        </div>
+
+        <!-- Cash Tendered & Change Due -->
+        <div class="cash-drawer-box" id="cash-drawer-box">
+          <div class="quick-cash-row">
+            <button type="button" class="quick-cash-btn" data-cash="exact">Exact</button>
+            <button type="button" class="quick-cash-btn" data-cash="10">$10</button>
+            <button type="button" class="quick-cash-btn" data-cash="20">$20</button>
+            <button type="button" class="quick-cash-btn" data-cash="50">$50</button>
+          </div>
+          <div class="tender-row">
+            <label for="cash-tendered">Tendered ($)</label>
+            <input type="number" id="cash-tendered" placeholder="0.00" step="0.01" min="0">
+          </div>
+          <div class="change-row">
+            <span>Change Due:</span>
+            <strong id="change-due">$0.00</strong>
+          </div>
+        </div>
+
+        <button class="pay-btn" id="complete-pay-btn">Complete Payment</button>
+      </div>
     </aside>
 
   </div>
 
+  <!-- RECEIPT CONFIRMATION MODAL -->
+  <div class="receipt-modal" id="receipt-modal">
+    <div class="receipt-box">
+      <div class="receipt-icon"><i class="fa-solid fa-circle-check"></i></div>
+      <h3>Payment Complete</h3>
+      <p id="receipt-details">Order #0149 &bull; Dine-In &bull; Cash</p>
+      <div class="receipt-totals">
+        <div><span>Total Paid</span><strong id="receipt-total">$0.00</strong></div>
+        <div><span>Change Due</span><strong id="receipt-change">$0.00</strong></div>
+      </div>
+      <button class="pay-btn" id="next-order-btn">Start Next Order</button>
+    </div>
+  </div>
+
+  <script>
+    const TAX_RATE = 0.08;
+    let currentOrderNum = 149;
+    let activeCategory = 'all';
+    let availableOnly = false;
+    let orderType = 'Dine-In';
+    let paymentMethod = 'Cash';
+
+    const menuGrid = document.getElementById('menu-grid');
+    const searchInput = document.getElementById('menu-search');
+    const stockFilterBtn = document.getElementById('stock-filter-btn');
+    const catBtns = document.querySelectorAll('.cat-btn');
+    const orderItemsEl = document.getElementById('order-items');
+    const subtotalEl = document.getElementById('subtotal-amount');
+    const taxEl = document.getElementById('tax-amount');
+    const totalEl = document.getElementById('total-amount');
+    const cashBox = document.getElementById('cash-drawer-box');
+    const cashInput = document.getElementById('cash-tendered');
+    const changeDueEl = document.getElementById('change-due');
+    const receiptModal = document.getElementById('receipt-modal');
+
+    // 1. Category & Search & Available Filter
+    function filterMenu() {
+      const query = searchInput.value.trim().toLowerCase();
+      document.querySelectorAll('.menu-card').forEach(card => {
+        const matchCat = activeCategory === 'all' || card.dataset.category === activeCategory;
+        const matchText = card.querySelector('h3').textContent.toLowerCase().includes(query);
+        const matchAvail = !availableOnly || card.dataset.available === 'true';
+        card.style.display = (matchCat && matchText && matchAvail) ? 'flex' : 'none';
+      });
+    }
+
+    catBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        catBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCategory = btn.dataset.category;
+        filterMenu();
+      });
+    });
+
+    searchInput.addEventListener('input', filterMenu);
+
+    stockFilterBtn.addEventListener('click', () => {
+      availableOnly = !availableOnly;
+      stockFilterBtn.classList.toggle('active', availableOnly);
+      filterMenu();
+    });
+
+    // 2. Totals & Change Calculator
+    function getOrderTotals() {
+      let subtotal = 0;
+      orderItemsEl.querySelectorAll('.order-item').forEach(item => {
+        const unitPrice = parseFloat(item.dataset.price);
+        const qty = parseInt(item.querySelector('.qty-val').textContent, 10);
+        subtotal += unitPrice * qty;
+      });
+      const tax = subtotal * TAX_RATE;
+      const total = subtotal + tax;
+      return { subtotal, tax, total };
+    }
+
+    function updateChange() {
+      const { total } = getOrderTotals();
+      const tendered = parseFloat(cashInput.value) || 0;
+      const change = Math.max(0, tendered - total);
+      changeDueEl.textContent = '$' + change.toFixed(2);
+    }
+
+    function updateTotals() {
+      const { subtotal, tax, total } = getOrderTotals();
+      subtotalEl.textContent = '$' + subtotal.toFixed(2);
+      taxEl.textContent = '$' + tax.toFixed(2);
+      totalEl.textContent = '$' + total.toFixed(2);
+      updateChange();
+
+      if (orderItemsEl.children.length === 0) {
+        orderItemsEl.innerHTML = '<div class="empty-cart">Tap any menu item to start order</div>';
+      }
+    }
+
+    // 3. Tap Card or "+ Add" to add/increment item
+    menuGrid.addEventListener('click', (e) => {
+      const card = e.target.closest('.menu-card');
+      if (!card || card.dataset.available !== 'true') return;
+
+      const title = card.querySelector('h3').textContent;
+      const imgSrc = card.querySelector('img').getAttribute('src');
+      const unitPrice = parseFloat(card.querySelector('.price').textContent.replace('$', ''));
+
+      const emptyMsg = orderItemsEl.querySelector('.empty-cart');
+      if (emptyMsg) emptyMsg.remove();
+
+      // Increment existing row if already in ticket
+      const existing = [...orderItemsEl.querySelectorAll('.order-item')].find(
+        row => row.querySelector('h4').textContent === title
+      );
+
+      if (existing) {
+        const qtySpan = existing.querySelector('.qty-val');
+        const nextQty = parseInt(qtySpan.textContent, 10) + 1;
+        qtySpan.textContent = String(nextQty).padStart(2, '0');
+        existing.querySelector('.item-price').textContent = '$' + (unitPrice * nextQty).toFixed(2);
+      } else {
+        const row = document.createElement('div');
+        row.className = 'order-item';
+        row.dataset.price = unitPrice.toFixed(2);
+        row.innerHTML = `
+          <img src="${imgSrc}" alt="${title}">
+          <div class="order-item-details">
+            <h4>${title}</h4>
+            <div class="order-item-controls">
+              <button class="delete-btn" title="Remove Item">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+              <span class="item-price">$${unitPrice.toFixed(2)}</span>
+              <div class="order-qty">
+                <button class="sq-btn minus">-</button>
+                <span class="qty-val">01</span>
+                <button class="sq-btn plus">+</button>
+              </div>
+            </div>
+          </div>
+        `;
+        orderItemsEl.appendChild(row);
+      }
+
+      updateTotals();
+    });
+
+    // 4. Right Sidebar Item Controls
+    orderItemsEl.addEventListener('click', (e) => {
+      const item = e.target.closest('.order-item');
+      if (!item) return;
+
+      if (e.target.closest('.delete-btn')) {
+        item.remove();
+        updateTotals();
+        return;
+      }
+
+      if (e.target.classList.contains('sq-btn')) {
+        const qtySpan = item.querySelector('.qty-val');
+        const unitPrice = parseFloat(item.dataset.price);
+        let qty = parseInt(qtySpan.textContent, 10);
+
+        if (e.target.classList.contains('plus')) {
+          qty++;
+        } else if (qty > 1) {
+          qty--;
+        } else {
+          item.remove();
+          updateTotals();
+          return;
+        }
+
+        qtySpan.textContent = String(qty).padStart(2, '0');
+        item.querySelector('.item-price').textContent = '$' + (unitPrice * qty).toFixed(2);
+        updateTotals();
+      }
+    });
+
+    // 5. Order Type, Payment Method & Quick Cash
+    document.querySelectorAll('.type-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        orderType = btn.dataset.type;
+      });
+    });
+
+    document.querySelectorAll('.pay-method-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.pay-method-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        paymentMethod = btn.dataset.method;
+        cashBox.style.display = paymentMethod === 'Cash' ? 'block' : 'none';
+      });
+    });
+
+    document.querySelectorAll('.quick-cash-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const { total } = getOrderTotals();
+        cashInput.value = btn.dataset.cash === 'exact' ? total.toFixed(2) : btn.dataset.cash;
+        updateChange();
+      });
+    });
+
+    cashInput.addEventListener('input', updateChange);
+
+    // 6. Clear & Complete Payment
+    function resetOrder() {
+      orderItemsEl.innerHTML = '';
+      cashInput.value = '';
+      updateTotals();
+    }
+
+    document.getElementById('clear-order-btn').addEventListener('click', resetOrder);
+
+    document.getElementById('complete-pay-btn').addEventListener('click', () => {
+      const { total } = getOrderTotals();
+      if (total <= 0) return;
+
+      document.getElementById('receipt-details').textContent =
+        `Order #${String(currentOrderNum).padStart(4, '0')} • ${orderType} • ${paymentMethod}`;
+      document.getElementById('receipt-total').textContent = '$' + total.toFixed(2);
+      document.getElementById('receipt-change').textContent =
+        paymentMethod === 'Cash' ? changeDueEl.textContent : '$0.00';
+
+      receiptModal.classList.add('open');
+    });
+
+    document.getElementById('next-order-btn').addEventListener('click', () => {
+      receiptModal.classList.remove('open');
+      currentOrderNum++;
+      document.getElementById('order-number').textContent = '#' + String(currentOrderNum).padStart(4, '0');
+      resetOrder();
+    });
+
+    updateTotals();
+  </script>
 </body>
 </html>

@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galaxy Cafe — Products Management</title>
+  <link rel="stylesheet" href="products.css">
+  <!-- Font Awesome CDN for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="dashboard-container">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="left-sidebar">
+      <div class="logo-box">
+        <img src="../images/logo.png" alt="Galaxy Cafe Logo">
+      </div>
+
+      <nav class="nav-icons">
+        <a href="../dashboard/dashboard.html" class="nav-item" title="Dashboard Home">
+          <i class="fa-solid fa-house"></i>
+          <span>Home</span>
+        </a>
+        <a href="../products/products.html" class="nav-item active" title="Products">
+          <i class="fa-solid fa-box-open"></i>
+          <span>Products</span>
+        </a>
+        <a href="../charts/charts.html" class="nav-item" title="Charts">
+          <i class="fa-solid fa-arrow-trend-up"></i>
+          <span>Charts</span>
+        </a>
+        <a href="../finances/finances.html" class="nav-item" title="Finances &amp; expenses">
+          <i class="fa-solid fa-wallet"></i>
+          <span>Finances &amp; expenses</span>
+        </a>
+      </nav>
+
+      <div class="bottom-nav-icons">
+        <a href="../reports/reports.html" class="nav-item" title="Reports">
+          <i class="fa-regular fa-file-lines"></i>
+          <span>Reports</span>
+        </a>
+        <a href="../settings/settings.html" class="nav-item" title="Settings">
+          <i class="fa-solid fa-gear"></i>
+          <span>Settings</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN PRODUCTS AREA -->
+    <main class="main-dashboard">
+
+      <!-- Top Header -->
+      <header class="dash-header">
+        <div class="header-greeting">
+          <h1>Products &amp; Menu Catalog</h1>
+          <p>Add new items, manage stock levels, and update pricing.</p>
+        </div>
+
+        <div class="header-actions">
+          <div class="search-bar">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="product-search" placeholder="Search product or SKU...">
+          </div>
+          <select class="category-filter" id="category-filter">
+            <option value="all">All Categories</option>
+            <option value="biscuits">Biscuits</option>
+            <option value="drinks">Drinks</option>
+            <option value="meal">Meal</option>
+            <option value="sweets">Sweets</option>
+            <option value="sides">Sides</option>
+            <option value="sandwiches">Sandwiches</option>
+          </select>
+        </div>
+      </header>
+
+      <!-- KPI Summary Cards -->
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Total products</span>
+            <span class="kpi-icon orange"><i class="fa-solid fa-boxes-stacked"></i></span>
+          </div>
+          <div class="kpi-value" id="kpi-total">4</div>
+          <div class="kpi-trend">
+            <span class="trend-sub">Across 6 categories</span>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">In stock</span>
+            <span class="kpi-icon green"><i class="fa-solid fa-circle-check"></i></span>
+          </div>
+          <div class="kpi-value" id="kpi-instock">2</div>
+          <div class="kpi-trend">
+            <span class="trend-up">Ready for POS register</span>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Low stock</span>
+            <span class="kpi-icon amber"><i class="fa-solid fa-triangle-exclamation"></i></span>
+          </div>
+          <div class="kpi-value" id="kpi-low">1</div>
+          <div class="kpi-trend">
+            <span class="warn-text">Below 10 units</span>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Out of stock</span>
+            <span class="kpi-icon red"><i class="fa-solid fa-circle-xmark"></i></span>
+          </div>
+          <div class="kpi-value" id="kpi-out">1</div>
+          <div class="kpi-trend">
+            <span class="low-text">Needs restocking</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ADD NEW PRODUCT CARD (Backend-Ready Form) -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2>Add new product</h2>
+            <p class="card-sub">Create a new product entry for the cashier menu.</p>
+          </div>
+          <label class="attach-btn" for="product-image">
+            <i class="fa-regular fa-image"></i> Attach image
+            <input type="file" id="product-image" name="image" accept="image/*" hidden>
+          </label>
+        </div>
+
+        <form class="product-form" id="product-form" action="/api/products" method="POST" enctype="multipart/form-data">
+          <div class="form-row">
+            <div class="image-preview-box" id="image-preview-box">
+              <img id="image-preview" src="../images/sandwich.jpg" alt="Preview">
+            </div>
+
+            <div class="form-fields-grid">
+              <div class="form-group span-2">
+                <label for="product-name">Product name</label>
+                <input type="text" id="product-name" name="name" placeholder="e.g. Bacon Lettuce Turkey Sandwich" required>
+              </div>
+
+              <div class="form-group">
+                <label for="product-sku">SKU / Code</label>
+                <input type="text" id="product-sku" name="sku" placeholder="e.g. PRD-013" required>
+              </div>
+
+              <div class="form-group">
+                <label for="product-category">Category</label>
+                <select id="product-category" name="category" required>
+                  <option value="" disabled selected>Choose category</option>
+                  <option value="biscuits">Biscuits</option>
+                  <option value="drinks">Drinks</option>
+                  <option value="meal">Meal</option>
+                  <option value="sweets">Sweets</option>
+                  <option value="sides">Sides</option>
+                  <option value="sandwiches">Sandwiches</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="product-price">Price ($)</label>
+                <input type="number" id="product-price" name="price" placeholder="0.00" step="0.01" min="0" required>
+              </div>
+
+              <div class="form-group">
+                <label for="product-stock">Stock quantity</label>
+                <input type="number" id="product-stock" name="stock" placeholder="0" min="0" required>
+              </div>
+
+              <div class="form-group span-2">
+                <label for="product-desc">Short description</label>
+                <input type="text" id="product-desc" name="description" placeholder="Ingredients or short note shown on POS cards">
+              </div>
+
+              <div class="form-group">
+                <label for="product-status">Availability</label>
+                <select id="product-status" name="status">
+                  <option value="available" selected>Available</option>
+                  <option value="unavailable">Out of Stock</option>
+                </select>
+              </div>
+
+              <div class="form-group submit-wrap">
+                <button type="submit" class="submit-product-btn">
+                  <i class="fa-solid fa-plus"></i> Add product
+                </button>
+              </div>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- PRODUCT INVENTORY TABLE -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2>All products</h2>
+            <p class="card-sub">Current catalog synced with the cashier POS.</p>
+          </div>
+          <span class="pill-tag" id="product-count-badge">4 items</span>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="product-table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>SKU</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Status</th>
+                <th class="text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="product-table-body">
+              <tr data-category="sandwiches">
+                <td>
+                  <div class="product-cell">
+                    <img src="../images/sandwich.jpg" alt="Bacon Lettuce Turkey Sandwich">
+                    <div>
+                      <strong>Bacon Lettuce Turkey Sandwich</strong>
+                      <span>Crisp bacon, turkey, pickles, mustard &amp; mayo</span>
+                    </div>
+                  </div>
+                </td>
+                <td class="muted">PRD-001</td>
+                <td>Sandwiches</td>
+                <td class="bold">$10.00</td>
+                <td>24</td>
+                <td><span class="badge available">&bull; Available</span></td>
+                <td class="text-right">
+                  <button class="action-icon-btn edit" title="Edit"><i class="fa-solid fa-pen-to-square"></i></button>
+                  <button class="action-icon-btn delete" title="Delete"><i class="fa-solid fa-trash-can"></i></button>
+                </td>
+              </tr>
+
+              <tr data-category="biscuits">
+                <td>
+                  <div class="product-cell">
+                    <img src="../images/cookie.jpg" alt="Chocolate Chip Cookies">
+                    <div>
+                      <strong>Chocolate Chip Cookies</strong>
+                      <span>Warm baked butter biscuit with dark chocolate chunks</span>
+                    </div>
+                  </div>
+                </td>
+                <td class="muted">PRD-002</td>
+                <td>Biscuits</td>
+                <td class="bold">$2.00</td>
+                <td>4</td>
+                <td><span class="badge low">&bull; Low Stock</span></td>
+                <td class="text-right">
+                  <button class="action-icon-btn edit" title="Edit"><i class="fa-solid fa-pen-to-square"></i></button>
+                  <button class="action-icon-btn delete" title="Delete"><i class="fa-solid fa-trash-can"></i></button>
+                </td>
+              </tr>
+
+              <tr data-category="meal">
+                <td>
+                  <div class="product-cell">
+                    <img src="../images/sandwich.jpg" alt="Crispy Chicken Wrap Meal">
+                    <div>
+                      <strong>Crispy Chicken Wrap Meal</strong>
+                      <span>Grilled tortilla wrap with seasoned fries &amp; dip</span>
+                    </div>
+                  </div>
+                </td>
+                <td class="muted">PRD-003</td>
+                <td>Meal</td>
+                <td class="bold">$11.50</td>
+                <td>18</td>
+                <td><span class="badge available">&bull; Available</span></td>
+                <td class="text-right">
+                  <button class="action-icon-btn edit" title="Edit"><i class="fa-solid fa-pen-to-square"></i></button>
+                  <button class="action-icon-btn delete" title="Delete"><i class="fa-solid fa-trash-can"></i></button>
+                </td>
+              </tr>
+
+              <tr data-category="sweets">
+                <td>
+                  <div class="product-cell">
+                    <img src="../images/cookie.jpg" alt="Glazed Cinnamon Roll">
+                    <div>
+                      <strong>Glazed Cinnamon Roll</strong>
+                      <span>Soft brioche swirl with vanilla cream frosting</span>
+                    </div>
+                  </div>
+                </td>
+                <td class="muted">PRD-004</td>
+                <td>Sweets</td>
+                <td class="bold">$3.75</td>
+                <td>0</td>
+                <td><span class="badge out">&bull; Out of Stock</span></td>
+                <td class="text-right">
+                  <button class="action-icon-btn edit" title="Edit"><i class="fa-solid fa-pen-to-square"></i></button>
+                  <button class="action-icon-btn delete" title="Delete"><i class="fa-solid fa-trash-can"></i></button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Optional Preview Script (Remove or adapt when connecting to backend API) -->
+  <script>
+    const imageInput = document.getElementById('product-image');
+    const imagePreview = document.getElementById('image-preview');
+    const productForm = document.getElementById('product-form');
+    const tableBody = document.getElementById('product-table-body');
+    const searchInput = document.getElementById('product-search');
+    const categoryFilter = document.getElementById('category-filter');
+
+    imageInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) imagePreview.src = URL.createObjectURL(file);
+    });
+
+    function updateKPIs() {
+      const rows = [...tableBody.querySelectorAll('tr')];
+      let inStock = 0, low = 0, out = 0;
+      rows.forEach(r => {
+        const badge = r.querySelector('.badge');
+        if (badge.classList.contains('available')) inStock++;
+        else if (badge.classList.contains('low')) low++;
+        else out++;
+      });
+      document.getElementById('kpi-total').textContent = rows.length;
+      document.getElementById('kpi-instock').textContent = inStock;
+      document.getElementById('kpi-low').textContent = low;
+      document.getElementById('kpi-out').textContent = out;
+      document.getElementById('product-count-badge').textContent = rows.length + ' items';
+    }
+
+    function filterTable() {
+      const q = searchInput.value.toLowerCase();
+      const cat = categoryFilter.value;
+      tableBody.querySelectorAll('tr').forEach(row => {
+        const matchesCat = cat === 'all' || row.dataset.category === cat;
+        const matchesText = row.innerText.toLowerCase().includes(q);
+        row.style.display = matchesCat && matchesText ? '' : 'none';
+      });
+    }
+
+    searchInput.addEventListener('input', filterTable);
+    categoryFilter.addEventListener('change', filterTable);
+
+    productForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('product-name').value.trim();
+      const sku = document.getElementById('product-sku').value.trim();
+      const cat = document.getElementById('product-category').value;
+      const catLabel = document.getElementById('product-category').selectedOptions[0].text;
+      const price = parseFloat(document.getElementById('product-price').value) || 0;
+      const stock = parseInt(document.getElementById('product-stock').value, 10) || 0;
+      const desc = document.getElementById('product-desc').value.trim() || 'Freshly added menu item';
+      const statusVal = document.getElementById('product-status').value;
+
+      let badgeClass = 'available', badgeText = '&bull; Available';
+      if (statusVal === 'unavailable' || stock === 0) {
+        badgeClass = 'out';
+        badgeText = '&bull; Out of Stock';
+      } else if (stock < 10) {
+        badgeClass = 'low';
+        badgeText = '&bull; Low Stock';
+      }
+
+      const tr = document.createElement('tr');
+      tr.dataset.category = cat;
+      tr.innerHTML = `
+        <td>
+          <div class="product-cell">
+            <img src="${imagePreview.src}" alt="${name}">
+            <div>
+              <strong>${name}</strong>
+              <span>${desc}</span>
+            </div>
+          </div>
+        </td>
+        <td class="muted">${sku}</td>
+        <td>${catLabel}</td>
+        <td class="bold">$${price.toFixed(2)}</td>
+        <td>${stock}</td>
+        <td><span class="badge ${badgeClass}">${badgeText}</span></td>
+        <td class="text-right">
+          <button class="action-icon-btn edit" title="Edit"><i class="fa-solid fa-pen-to-square"></i></button>
+          <button class="action-icon-btn delete" title="Delete"><i class="fa-solid fa-trash-can"></i></button>
+        </td>
+      `;
+      tableBody.prepend(tr);
+      productForm.reset();
+      imagePreview.src = '../images/sandwich.jpg';
+      updateKPIs();
+    });
+
+    tableBody.addEventListener('click', (e) => {
+      if (e.target.closest('.delete')) {
+        e.target.closest('tr').remove();
+        updateKPIs();
+      }
+    });
+  </script>
+</body>
+</html>
